@@ -123,7 +123,7 @@ footer summary{cursor:pointer;font-weight:600;min-height:32px}footer li{font-siz
 .ro details{margin-top:14px}.ro summary{cursor:pointer;font-weight:600;min-height:44px;padding:9px 0}.hop li{padding:8px 0;border-top:1px solid var(--line)}.hop span{display:block;font-size:15px;color:var(--soft)}
 </style></head><body>
 <nav aria-label="Views"><div><a href="#year">The year</a><a href="#board">Vision board</a><a href="#calendar">Calendar</a><a href="#trip">Trip and flights</a><a href="#day">Day shape</a><a href="#prep">Prep</a></div></nav>
-<div id="rbar" hidden><label for="pick">Route</label><select id="pick"></select><button class="btn sm go" id="puse">Use this route</button><button class="btn sm" id="pback">Back to mine</button><span class="soft" id="pmsg"></span></div>
+<div id="rbar" hidden><label for="rpick">Route</label><select id="rpick"></select><button class="btn sm go" id="puse">Use this route</button><button class="btn sm" id="pback">Back to mine</button><span class="soft" id="pmsg"></span></div>
 <div id="note" role="status">Getting your plan…</div>
 <main>
 <section data-v="year">
@@ -263,7 +263,7 @@ function look(n){pv=n;day=null;draw()}
 function useRoute(n){const nw=shown(n);if(!nw)return;const cur=saved(),me=mineName(),kept=[...(set().kept||[]).filter(k=>k.name!==me&&k.name!==n),{name:me,stops:cur.map(unlink)}];pv='';day=null;
 put('settings','main',{...set(),route:n,kept});for(const{id,...x}of nw){const old=data.stops.get(id),links=old?.tid?{tid:old.tid,tb:old.tb,tt:old.tt}:{};put('stops',id,{...unlink(x),...links,on:true})}
 for(const{id,...x}of cur)if(!nw.some(q=>q.id===id))put('stops',id,{...x,on:false});toast(`Now using ${n}. ${me} is kept in the list.`)}
-function bar(){const L=rlist(),el=$('pick'),on=['year','calendar','trip','day'].includes(view);$('rbar').hidden=!on||!saved().length;el.innerHTML=[['',mineName()+' (in use)'],...L.map(o=>[o[0],o[0]])].map(([v,n])=>`<option value="${esc(v)}" ${v===pv?'selected':''}>${esc(n)}</option>`).join('');$('puse').hidden=$('pback').hidden=!pv;$('pmsg').textContent=pv?'Just looking. Your saved route and Google calendar have not changed.':''}
+function bar(){const L=rlist(),el=$('rpick'),on=['year','calendar','trip','day'].includes(view);$('rbar').hidden=!on||!saved().length;el.innerHTML=[['',mineName()+' (in use)'],...L.map(o=>[o[0],o[0]])].map(([v,n])=>`<option value="${esc(v)}" ${v===pv?'selected':''}>${esc(n)}</option>`).join('');$('puse').hidden=$('pback').hidden=!pv;$('pmsg').textContent=pv?'Just looking. Your saved route and Google calendar have not changed.':''}
 
 const score=s=>{const c=[];let lv=0,pk=0,kn=0;for(const x of s){const q=seasons(x);if(q){pk+=q.P;kn+=q.L+q.S+q.P}for(const d of days(x))if(WD().includes(wd(d))&&!isOff(d)){if(x.mode==='leave')lv++;else c.push(sum(cross(x.tz,d,+(x.workStart||7),HOURS())))}}return{avg:c.length?sum(c.map(v=>[0,v]))/c.length:0,low:c.length?Math.min(...c):0,lowN:c.filter(v=>v<3).length,n:c.length,lv,pk,kn,nights:s.reduce((n,x)=>n+diff(x.start,x.end),0)}};
 const r1=v=>String(Math.round(v*10)/10);
@@ -477,7 +477,7 @@ catch(x){toff=true;tsay(x?.code==='server_not_connected'?'not connected. Connect
 $('tsyncb').onclick=()=>{toff=false;tsync()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp&&!toff){sync();tsync()}});setInterval(()=>{if(!document.hidden&&mcp&&!toff)tsync()},3e5);
 
-$('pick').onchange=e=>look(e.target.value);$('puse').onclick=()=>useRoute(pv);$('pback').onclick=()=>look('');
+$('rpick').onchange=e=>look(e.target.value);$('puse').onclick=()=>useRoute(pv);$('pback').onclick=()=>look('');
 /* wiring */
 let view='year';const V={year,board,calendar,trip,day:dayv,prep};let pend=0;
 function draw(){if(pend)return;pend=requestAnimationFrame(()=>{pend=0;const f=document.activeElement?.id;bar();V[view]();if(f&&document.activeElement?.id!==f)$(f)?.focus()})}
