@@ -2,3 +2,5 @@
 __pycache__/
 *.pdf
 private/
+.phone.html
+issues/*/unscroll-*.html

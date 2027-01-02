@@ -38,6 +38,7 @@ for d in (issue,issue/'private'):
 for k,v in sub.items(): body=body.replace('{{'+k+'}}',v)
 body=re.sub(r"(?<=\w)'",'’',body)
 body=body.replace('T-shirt','<span class="nb">T-shirt</span>')
+phone=re.sub(r'\{\{qr:(.+?)\}\}',r'<a data-u="\1"></a>',body)
 body=re.sub(r'\{\{qr:(.+?)\}\}',qr,body)
 assert '{{' not in body,re.findall(r'\{\{.*?\}\}',body)
 out=here/'.build.html'
@@ -45,5 +46,11 @@ out.write_text(f'<!DOCTYPE html><html lang="en-AU"><meta charset="utf-8"><title>
 r=subprocess.run(['node',str(here/'print.js'),str(out),str(issue/cfg['pdf'])])
 if r.returncode==0: # open like a magazine: cover alone, then facing pages
     from pypdf import PdfWriter
+    # phone edition: the same words as one long page, fonts included, for reading on a phone
+    import base64
+    fonts=re.sub(r'url\((fonts/[^)]+)\)',lambda m:'url(data:font/ttf;base64,'+base64.b64encode((here/m[1]).read_bytes()).decode()+')',(here/'fonts.css').read_text())
+    tmp=here/'.phone.html'
+    tmp.write_text(f'<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{cfg["title"]}</title><style>{fonts}{(here/"phone.css").read_text()}</style></head><body>{phone}</body></html>')
+    subprocess.run(['node',str(here/'phone.js'),str(tmp),str((issue/cfg['pdf']).with_suffix('.html'))],check=True);tmp.unlink()
     w=PdfWriter(clone_from=str(issue/cfg['pdf']));w.page_layout='/TwoPageRight';w.write(str(issue/cfg['pdf']))
 sys.exit(r.returncode)

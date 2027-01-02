@@ -1,0 +1,48 @@
+:root{--t:#f26414;--td:#c44403;--g:#12332b;--p:#f9c3cd;--b:#ffdf8c}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.55 Newsreader,Georgia,serif;color:var(--g);background:#fff;max-width:640px;margin:0 auto;padding-bottom:90px;overflow-wrap:break-word}
+ul,ol{list-style:none}a{color:inherit}svg{display:block;max-width:100%}
+.page{position:relative;padding:34px 22px 44px;border-bottom:10px solid var(--b);overflow:hidden}
+h1,h2{font-family:'Young Serif',serif;font-weight:400;letter-spacing:-.015em;line-height:1.06;text-wrap:balance}
+h1{font-size:38px!important;width:auto!important;margin-bottom:14px}h2{font-size:27px!important;margin:30px 0 12px!important}
+h3{font:700 19px/1.3 'Familjen Grotesk',sans-serif}
+.head,.by,.go,.src,.mood,.lev,.tip,.up,summary,.sans{font-family:'Familjen Grotesk',sans-serif}
+.head{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;border-bottom:1.5px solid var(--g);padding-bottom:8px;margin-bottom:24px}
+.mood:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1.5px solid var(--g)}.deep:before{background:var(--g)}.light:before{background:var(--b)}
+.stand{font-size:21px;line-height:1.38;margin:0 0 18px!important}.by{font-size:14px;line-height:1.4;margin:0 0 24px!important}
+p+p{margin-top:.8em}.body h3{margin:30px 0 8px}.body p.q{margin:18px 0 18px 18px;font-style:italic}.body p.q em{font-style:normal}
+.body.first>p:first-child:first-letter,.drop:first-letter{font:400 76px/.76 'Young Serif';float:left;padding:6px 8px 0 0;color:var(--t)}
+.note{font-size:16px;line-height:1.45}sup{font-size:.68em;line-height:0}
+.row,.fin{display:block}.row>*+*,.fin>*+*{margin-top:22px}.row>div,.after div{width:auto!important}
+.after{margin-top:30px}.fin{border-top:1.5px solid var(--g);padding-top:18px}
+.go{display:block;text-decoration:none;font-size:15px;line-height:1.4;margin-top:16px;padding:14px 16px;border:1.5px solid var(--g);border-radius:8px}.go b{display:block;font-size:17px}.go b:after{content:" →";color:var(--td)}
+.box{padding:20px}.bb{background:var(--b)}.bp{background:var(--p)}.fill{margin-top:30px}
+/* cover */
+.cover{padding:0;aspect-ratio:210/297;container-type:inline-size}.cover>svg{position:absolute;inset:0;width:100%;height:100%}.cover>div{position:absolute}
+.cover h1{font-size:23cqw!important;line-height:.8;letter-spacing:-.045em;white-space:nowrap}.cover>div:nth-of-type(1){left:5%!important;top:4.4%!important}
+.cover .sans{left:6.6%!important;right:6.6%!important;top:18%!important;font-size:2.9cqw!important}.cv1{font:400 6.6cqw/1.05 'Young Serif';left:6.6%!important;top:25%!important;width:52%!important}
+.cvl{left:6.6%!important;bottom:4%!important;width:31%!important}.cvl p{font:600 2.9cqw/1.25 'Familjen Grotesk'}
+/* contents */
+.toc{margin-top:26px}.toc a{display:block;text-decoration:none;padding:14px 0;border-top:1px solid var(--g);font-size:17px;line-height:1.4}.toc .mood{display:block;font-size:14px;margin-top:3px}
+.up{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--g);color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:11px 18px;border-radius:99px}
+/* features */
+.band{width:calc(100% + 44px);max-width:none;height:auto;margin:-24px -22px 24px}.disco{width:130px;margin:0 auto 18px}.leaves{width:100%;height:auto;margin-bottom:18px}.stars{width:100%;height:auto;margin-bottom:22px}
+.hero{background:var(--g);color:#fff;margin:-34px -22px 28px;padding:34px 22px 28px}.hero .head,.hero .mood:before{border-color:#fff}.tee{width:190px;margin:0 auto 20px}
+.stack{display:block}.sp{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 14px;max-width:100%;font-family:'Young Serif';font-size:16px;line-height:1;border-radius:3px 8px 8px 3px;margin:0 auto}
+.own span{display:block;height:46px;max-width:100%;margin-left:0!important;border:1.5px solid var(--g);border-radius:3px 8px 8px 3px;margin-top:-1.5px}
+.quiz>div,.res>div{margin-top:24px}.quiz li{display:grid;grid-template-columns:26px 1fr;margin-top:8px}.quiz li b{font-family:'Familjen Grotesk'}
+.news li{border-top:1px solid var(--g);padding:14px 0}.src{font-size:14px;white-space:nowrap}
+.songs li+li{margin-top:4px}.songs em{display:block;font:400 17px/1.42 Newsreader,serif;margin-top:5px}.songs em i{font-style:italic}
+.chk{position:relative;padding-left:30px;margin-top:12px!important;line-height:1.4}.chk:before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border:1.5px solid var(--g)}
+.lines li{height:40px;border-bottom:1px solid #8ba198}.nb{white-space:nowrap}
+/* puzzles */
+.tip{font-size:15px;margin:10px 0!important}.cw{width:100%;height:auto;margin:20px 0;font-family:'Familjen Grotesk'}
+.clues>div+div{margin-top:24px}.clues li{padding-left:32px;text-indent:-32px;margin-top:8px;font-size:17px;line-height:1.4}.clues li b{display:inline-block;width:32px;text-indent:0;font-family:'Familjen Grotesk'}
+.sud{display:grid;grid-template-columns:repeat(9,1fr);width:100%;aspect-ratio:1;border:2.5px solid var(--g);font-family:'Familjen Grotesk'}.sud i{font-style:normal;font-size:20px;display:grid;place-items:center;border-right:1px solid #7f948d;border-bottom:1px solid #7f948d}
+.sud i:nth-child(3n):not(:nth-child(9n)){border-right:2px solid var(--g)}.sud i:nth-child(9n){border-right:0}.sud i:nth-child(n+73){border-bottom:0}.sud i:nth-child(n+19):nth-child(-n+27),.sud i:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--g)}.sud .g{font-weight:700}
+.ws{display:grid;grid-template-columns:repeat(13,1fr);width:100%;aspect-ratio:1;font-family:'Familjen Grotesk'}.ws i{font-style:normal;font-size:17px;display:grid;place-items:center}.sol .ws i{color:#8ba198}.sol .ws .h{background:var(--b);color:var(--g);font-weight:700}
+.lev{display:block;margin:10px 0;font-weight:600;font-size:15px}.dots{display:inline-flex;gap:4px;margin:0 4px}.dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--g)}.dots i.on{background:var(--t)}
+summary{font-weight:700;font-size:17px;padding:14px 16px;border:1.5px solid var(--g);border-radius:8px;cursor:pointer}details .row{margin-top:20px}
+#end{border:0}#end h1{margin-top:40px!important;font-size:50px!important}#end>.cols{position:static!important;margin-top:34px;padding-top:14px!important;font-size:15px!important}
+.stand,.by{width:auto!important;max-width:100%!important;padding-right:0!important;white-space:normal!important}.stand br{display:none}
+.cvl{width:27%!important}.cvl p{font-size:2.6cqw}
