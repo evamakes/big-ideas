@@ -1,0 +1,16 @@
+# name | feed address. Add any Substack by putting /feed after its address.
+sentimental being | https://yearlyblues.substack.com/feed
+Coco Mocoe | https://cocomocoe.substack.com/feed
+The Marginalian | https://www.themarginalian.org/feed/
+The Atlantic | https://www.theatlantic.com/feed/all/
+Olga Khazan | https://www.theatlantic.com/feed/author/olga-khazan/
+Nancy Walecki | https://www.theatlantic.com/feed/author/nancy-walecki/
+Big Think | https://bigthink.com/feed/
+NYT Style | https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml
+NYT Well | https://rss.nytimes.com/services/xml/rss/nyt/Well.xml
+NYT Technology | https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml
+NYT Home | https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
+Guardian Women | https://www.theguardian.com/lifeandstyle/women/rss
+Guardian Environment | https://www.theguardian.com/au/environment/rss
+Guardian AI | https://www.theguardian.com/technology/artificialintelligenceai/rss
+ABC News | https://www.abc.net.au/news/feed/51120/rss.xml

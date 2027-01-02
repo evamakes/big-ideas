@@ -1,0 +1,42 @@
+@font-face {
+  font-family: 'Young Serif';
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/YoungSerif-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  src: url(fonts/Newsreader-400i.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/Newsreader-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  src: url(fonts/Newsreader-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  src: url(fonts/FamiljenGrotesk-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  src: url(fonts/FamiljenGrotesk-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  src: url(fonts/FamiljenGrotesk-700.ttf) format('truetype');
+}
