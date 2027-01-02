@@ -23,8 +23,11 @@ def sudoku(seed,clues=32):
         if _solve(g)[0]!=1: g[i]=v
     assert _solve(g)[0]==1
     return g,sol
-def wordsearch(words,size,seed):
-    rng=random.Random(seed);dirs=[(0,1),(1,0),(1,1),(-1,1)]
+def wordsearch(words,size,seed,level=1):
+    """1: across, down and diagonal. 2: some words backwards too. 3: every direction equally likely."""
+    rng=random.Random(seed);dirs=[(0,1),(1,0),(1,1),(-1,1)];back=[(-a,-b) for a,b in dirs]
+    if level==2: dirs=dirs*2+back
+    if level==3: dirs=dirs+back
     for _ in range(500):
         g={};place={}
         for w in sorted(words,key=len,reverse=True):
@@ -76,3 +79,35 @@ def crisscross(words,size,seed,tries=1500):
     g={(y-y0,x-x0):c for (y,x),c in g.items()};pl=[(w,y-y0,x-x0,dy) for w,y,x,dy,_ in pl]
     nums={p:i+1 for i,p in enumerate(sorted({(y,x) for _,y,x,_ in pl}))}
     return g,nums,pl
+_U=[[r*9+c for c in range(9)] for r in range(9)]+[[r*9+c for r in range(9)] for c in range(9)]+[[(b//3*3+a)*9+b%3*3+d for a in range(3) for d in range(3)] for b in range(9)]
+_P=[{j for u in _U if i in u for j in u}-{i} for i in range(81)]
+def sudoku_level(g):
+    """Solve it the way a person would. 1: only needs cells or boxes with one place left.
+    2: also needs scanning whole rows and columns. 3: needs pencil marks (pairs, pointing) or worse."""
+    c=[{v} if v else set(range(1,10)) for v in g];done=set();level=1
+    def put(i,v): c[i]={v}
+    def spread():
+        ch=True
+        while ch:
+            ch=False
+            for i in range(81):
+                if len(c[i])==1 and i not in done:
+                    done.add(i);ch=True
+                    for j in _P[i]: c[j]=c[j]-c[i]
+    def hidden(units):
+        for u in units:
+            for v in range(1,10):
+                w=[i for i in u if v in c[i]]
+                if len(w)==1 and len(c[w[0]])>1: put(w[0],v);return True
+    spread()
+    while len(done)<81:
+        if hidden(_U[18:]): pass
+        elif hidden(_U[:18]): level=max(level,2)
+        else: return 3
+        spread()
+    return level
+def sudoku_at(seed,level):
+    for k in range(400):
+        g,s=sudoku(seed+1000*k,{1:36,2:31,3:27}[level])
+        if sudoku_level(g)==level: return g,s
+    raise SystemExit('no sudoku found at that level')

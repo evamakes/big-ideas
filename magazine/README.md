@@ -8,7 +8,7 @@ A weekly reading magazine, built as a portrait A4 PDF for printing or reading on
 - `python3 build.py issues/01`: makes the PDF. It stops and names the page if any text doesn't fit.
 - `fulltext.py` saves a complete article from its feed, and `sky.py` gives planet dates.
 
-Needs Python 3 with `segno` and `ephem`, `pdftotext`, and Node with Playwright and Chromium.
+Needs Python 3 with `segno`, `pypdf` and `ephem`, `pdftotext`, and Node with Playwright and Chromium.
 
 How to make an issue: see `EDITOR.md`. Full article text and PDFs stay on the machine that builds them and are never committed.
 
