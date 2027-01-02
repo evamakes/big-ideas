@@ -717,6 +717,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     </details>
     <div class="otw" id="wants-otw" hidden><p class="eyebrow">On the way</p><div class="cards" id="wants-otw-list"></div></div>
     <div class="cards" id="wants-list"></div>
+    <details class="aside-block" data-aside hidden><summary class="meta"></summary><ul class="alerts"></ul></details>
   </section>
 
   <!-- FINDS -->
@@ -727,7 +728,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
       <div class="chips" id="finds-chips"></div>
     </div>
     <div class="cards" id="finds-list"></div>
-    <details class="aside-block" id="aside-block" hidden><summary class="meta" id="aside-sum"></summary><ul class="alerts" id="aside-list"></ul></details>
+    <details class="aside-block" data-aside hidden><summary class="meta"></summary><ul class="alerts"></ul></details>
   </section>
 
   <!-- SHOPS -->
@@ -1548,9 +1549,15 @@ details.dna[open] > summary { margin-bottom: 10px; }
   }
   const delBtn = (col, id, label = 'Delete') => canWrite ? `<button class="btn small ghost danger" data-act="del" data-col="${col}" data-id="${esc(id)}">${label}</button>` : '';
 
+  function renderAside() {
+    const as = asideWants();
+    const html = as.map(w => `<li>${thumb(w)}<span class="what"><b>${esc(shortOf(w))}</b><span class="meta">${esc([w.ideaGroup, w.price != null ? 'last seen ' + fmt(w.price) : ''].filter(Boolean).join(' · '))}${w.asideNote ? ' · ' + esc(w.asideNote) : ''}</span></span><span class="tools">${canWrite ? `<button class="btn small ghost" data-act="want-aside" data-v="back" data-id="${esc(w.id)}">Bring back</button>${delBtn('wishlist', w.id)}` : ''}</span></li>`).join('');
+    $$('[data-aside]').forEach(d => { d.hidden = !as.length; d.querySelector('summary').textContent = `Set aside (${as.length}): not tracked or alerted`; d.querySelector('ul').innerHTML = html; });
+  }
   function renderWants() {
+    renderAside();
     const all = live('wishlist');
-    const counts = {}; all.filter(w => !['ideas', 'gifts'].includes(w.section) && w.status !== 'ordered' && (S.showBought || w.status !== 'bought')).forEach(w => { const g = wantGroup(w); counts[g] = (counts[g] || 0) + 1; });
+    const counts = {}; all.filter(w => !['ideas', 'gifts'].includes(w.section) && w.status !== 'ordered' && w.status !== 'aside' && (S.showBought || w.status !== 'bought')).forEach(w => { const g = wantGroup(w); counts[g] = (counts[g] || 0) + 1; });
     chipRow($('#wants-chips'), WANT_GROUPS.map(g => g[0]).filter(g => counts[g]).map(g => [g, `${g} ${counts[g]}`]), S.wantCat, 'want-cat');
     $('#wants-sort').value = S.wantSort;
     $('#wants-bought').checked = S.showBought;
@@ -1558,7 +1565,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const otw = all.filter(w => w.status === 'ordered').sort((a, b) => String(b.orderedOn || '').localeCompare(String(a.orderedOn || '')));
     $('#wants-otw').hidden = !otw.length;
     $('#wants-otw-list').innerHTML = otw.map(otwCard).join('');
-    const list = all.filter(w => !['ideas', 'gifts'].includes(w.section) && w.status !== 'ordered' && (S.showBought || w.status !== 'bought') && (S.wantCat === 'All' || wantGroup(w) === S.wantCat));
+    const list = all.filter(w => !['ideas', 'gifts'].includes(w.section) && w.status !== 'ordered' && w.status !== 'aside' && (S.showBought || w.status !== 'bought') && (S.wantCat === 'All' || wantGroup(w) === S.wantCat));
     const pr = { must: 0, want: 1, maybe: 2 };
     const sorters = {
       alert: (a, b) => (Math.min(9, ...wantAlerts(a).filter(x => worthIt(a, x)).map(x => x.rank)) - Math.min(9, ...wantAlerts(b).filter(x => worthIt(b, x)).map(x => x.rank))) || starsOf(b) - starsOf(a),
@@ -1796,10 +1803,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const iw = activeWants().filter(w => w.section === 'ideas');
     const groups = [...new Set(iw.map(w => w.ideaGroup || 'Researching'))];
     $('#idea-wants').innerHTML = groups.map(g => { const ws = iw.filter(w => (w.ideaGroup || 'Researching') === g).sort((a, b) => (priceInfo(a).last ?? 1e9) - (priceInfo(b).last ?? 1e9)); return `<section class="block idea-block"><div class="block-h"><h2>${esc(g)} <button class="info" data-act="tip" data-tip="One card per option, priced every day across shops (codes, sales and Raiz included). Cheapest first. Tap Got it on the one you buy." aria-label="What is this?">ⓘ</button></h2><span class="meta">${ws.length} ${ws.length === 1 ? 'option' : 'options'} · cheapest first</span></div><div class="cards">${ws.map(wantCard).join('')}</div></section>`; }).join('');
-    { const as = asideWants();
-      $('#aside-block').hidden = !as.length;
-      $('#aside-sum').textContent = `Set aside (${as.length}): not tracked or alerted`;
-      $('#aside-list').innerHTML = as.map(w => `<li>${thumb(w)}<span class="what"><b>${esc(shortOf(w))}</b><span class="meta">${esc([w.ideaGroup, w.price != null ? 'last seen ' + fmt(w.price) : ''].filter(Boolean).join(' · '))}${w.asideNote ? ' · ' + esc(w.asideNote) : ''}</span></span><span class="tools">${canWrite ? `<button class="btn small ghost" data-act="want-aside" data-v="back" data-id="${esc(w.id)}">Bring back</button>${delBtn('wishlist', w.id)}` : ''}</span></li>`).join(''); }
+    renderAside();
     const all = newFinds();
     chipRow($('#finds-chips'), Object.entries(FIND_KINDS).filter(([k]) => all.some(f => f.kind === k)), S.findKind, 'find-kind');
     const list = all.filter(f => S.findKind === 'All' || f.kind === S.findKind).sort((a, b) => String(b.foundOn || '').localeCompare(String(a.foundOn || '')));
@@ -3495,7 +3499,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
         const back = t.dataset.v === 'back';
         act(async () => {
           await db.collection('wishlist').doc(w.id).update(back ? { status: 'want', asideAt: null } : { status: 'aside', asideAt: now() });
-          toast(back ? `${shortOf(w)} is back on your list.` : `${shortOf(w)} set aside. Find it at the bottom of Ideas.`, async () => { await db.collection('wishlist').doc(w.id).update(back ? { status: 'aside' } : { status: 'want' }); });
+          toast(back ? `${shortOf(w)} is back on your list.` : `${shortOf(w)} set aside. Find it in the Set aside list at the bottom of Wants.`, async () => { await db.collection('wishlist').doc(w.id).update(back ? { status: 'aside' } : { status: 'want' }); });
         });
         break;
       }
