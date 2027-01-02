@@ -1,6 +1,6 @@
 # Editor's guide: making an issue
 
-Each issue is 32 to 40 portrait A4 pages: full articles, mostly light and fun with some deeper ones, meant to replace a week of scrolling.
+Each issue is about 40 portrait A4 pages: full articles, mostly light and fun with some deeper ones, meant to replace a week of scrolling.
 
 1. **Set up.** `pip install segno pypdf ephem`. Node with Playwright and Chromium, and `pdftotext`, must be available. Copy the last issue's folder (`issues/01`) to the next number and rewrite it. Keep the class names and page structure.
    - **Cover dates run Saturday to Friday**, seven days, starting the Saturday it is delivered: issue 01 is 2–8 January 2027, issue 02 is 9–15 January 2027. The horoscope covers the same dates, so give `sky.py` that Saturday. Anything later is labelled "Coming up".
