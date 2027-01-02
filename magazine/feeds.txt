@@ -14,3 +14,18 @@ Guardian Women | https://www.theguardian.com/lifeandstyle/women/rss
 Guardian Environment | https://www.theguardian.com/au/environment/rss
 Guardian AI | https://www.theguardian.com/technology/artificialintelligenceai/rss
 ABC News | https://www.abc.net.au/news/feed/51120/rss.xml
+Experimental History | https://www.experimental-history.com/feed
+The Honest Broker | https://www.honest-broker.com/feed
+Raptitude | https://www.raptitude.com/feed
+Escaping Flatland | https://www.henrikkarlsson.xyz/feed
+Big Salad | https://cupofjo.substack.com/feed
+Maybe Baby | https://haleynahman.substack.com/feed
+The Paris End | https://theparisend.substack.com/feed
+Poetry Unbound | https://poetryunbound.substack.com/feed
+Anthony Carew | https://anthonycarew.substack.com/feed
+Herb Sundays | https://herbsundays.substack.com/feed
+Can't Get Much Higher | https://www.cantgetmuchhigher.com/feed
+The Wax Museum | https://www.thewaxmuseum.rocks/feed
+Guardian Australian Music | https://www.theguardian.com/music/australian-music/rss
+Tone Deaf | https://tonedeaf.thebrag.com/feed/
+Pitchfork News | https://pitchfork.com/feed/feed-news/rss
