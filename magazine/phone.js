@@ -12,6 +12,7 @@ await p.evaluate(()=>{const $=q=>[...document.querySelectorAll(q)];
   else{t.data=t.data.replace(/[Pp]age $/,'');a.textContent=s.querySelector('.head span').textContent}
   e.replaceWith(a)});
  $('.answers').forEach(r=>{const d=document.createElement('details');d.innerHTML='<summary>Show the answers</summary>';r.replaceWith(d);d.append(r)});
+ $('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
  const up=document.createElement('a');up.href='#contents';up.className='up';up.textContent='Contents';document.body.append(up)});
 fs.writeFileSync(out,await p.content());
 const bad=[];for(const w of [360,390,430]){await p.setViewportSize({width:w,height:844});bad.push(...await p.evaluate(()=>{const W=innerWidth,o=[];if(document.documentElement.scrollWidth>W)o.push('sideways scroll at '+W);

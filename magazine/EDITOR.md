@@ -16,6 +16,7 @@ Each issue is about 40 portrait A4 pages: full articles, mostly light and fun wi
 9. **Build**: `python3 build.py issues/NN`. Fix any overflow it names. If it says an ending sits alone, set a slightly smaller `--fs` on that section (not below 9.7pt). Aim for a multiple of 4 with no more than one notes page.
 10. **The phone edition builds itself**: `build.py` also writes `unscroll-NN.html`, one long page with tappable links in place of QR codes and the answers folded away. It stops if anything runs off the side. Use `data-phone="..."` on an element to give it different words on the phone. Look at it at 390 pixels wide.
 11. **Look at every page** as an image before sending, and check that every QR code scans. Check for overlaps, large gaps and missing text.
+12. **Shelve it**: `python3 shelf.py NN <first day> <last day>` prints the issue's record (contents, songs, dates) and saves its cover as a picture, for the reader's own private shelf of editions.
 
 Voice: warm, dry, Australian spelling in our own words (articles keep their own). Every factual line must come from the source.
 
