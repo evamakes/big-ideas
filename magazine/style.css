@@ -13,7 +13,7 @@ h3{font-size:11.5pt;line-height:1.25;font-weight:700}
 .mood:before{content:"";display:inline-block;width:2.5mm;height:2.5mm;border-radius:50%;margin-right:1.6mm;border:.35mm solid var(--g)}
 .deep:before{background:var(--g)}.light:before{background:var(--b)}
 .foot{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8.5pt}
-.page:nth-child(even) .foot,.page:nth-child(even) .head{flex-direction:row-reverse}
+.even .foot,.even .head{flex-direction:row-reverse}
 .foot b{font-size:10.5pt}
 .stand{font-size:14.5pt;line-height:1.32;margin:4mm 0 2.5mm;max-width:150mm;text-wrap:pretty}
 .by{text-indent:0!important;font-size:9pt;margin-bottom:6mm}
@@ -34,7 +34,7 @@ a{color:inherit}
 .cv1{font:400 31pt/1.03 'Young Serif'}.cvl p{text-indent:0;font:600 12.5pt/1.25 'Familjen Grotesk';margin-bottom:3.5mm}
 /* contents */
 .toc{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm}
-.toc li{display:grid;grid-template-columns:11mm 1fr;padding:4.2mm 0 5mm;border-top:.25mm solid var(--g);font-size:11.5pt;line-height:1.32}
+.toc li{display:grid;grid-template-columns:11mm 1fr;padding:3.8mm 0 4.4mm;border-top:.25mm solid var(--g);font-size:11.5pt;line-height:1.32}
 .toc h3{font-size:12.5pt}.toc .n{font:400 17pt/1 'Young Serif';color:var(--td)}.toc .mood{display:block;font:400 8.8pt 'Familjen Grotesk';margin-top:.6mm}
 .band{width:210mm;height:54mm;margin:-8mm -16mm 7mm}
 /* features */
@@ -50,12 +50,11 @@ table{border-collapse:collapse;width:100%;font-size:10pt;line-height:1.3}td,th{t
 .sp{font-family:'Young Serif';font-size:15pt;line-height:1;display:flex;justify-content:space-between;align-items:center;height:22mm;padding:0 5mm;gap:4mm;border-radius:.8mm 2mm 2mm .8mm}
 .sp small{font:600 8.5pt/1.1 'Familjen Grotesk';text-align:right}.bk p{font-size:10.2pt;line-height:1.36}
 .leaves{position:absolute;right:14mm;top:27mm;width:96mm;height:21mm}
-.story{font-size:9.6pt;line-height:1.31;column-gap:9mm}
 .quiz{display:grid;grid-template-columns:1fr 1fr;gap:8mm 9mm;font-size:11.5pt}.quiz h3{font-size:12.5pt}.quiz li{display:grid;grid-template-columns:7mm 1fr;margin-top:1.5mm;line-height:1.3}
 .quiz li b{font-family:'Familjen Grotesk'}
 .res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:7mm}.res .box{padding:5mm}.res p{font-size:11pt;line-height:1.38;margin-top:1.5mm}
 .news{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}.news li{font-size:11.3pt;border-top:.25mm solid var(--g);padding:3mm 0 3.6mm}.src{font:400 8.8pt 'Familjen Grotesk';white-space:nowrap}
-.stars{width:178mm;height:94mm;margin-bottom:6mm}
+.stars{width:178mm;height:88mm;margin-bottom:6mm}
 /* puzzles */
 .cw{margin:5mm auto 6mm;max-width:100%;height:122mm}
 .clues{display:grid;grid-template-columns:1fr 1fr;gap:10mm;font-size:10pt;line-height:1.32}.clues li{padding-left:7mm;text-indent:-7mm;margin-top:1.3mm}.clues b{display:inline-block;width:7mm;text-indent:0;font-family:'Familjen Grotesk'}
@@ -70,3 +69,17 @@ table{border-collapse:collapse;width:100%;font-size:10pt;line-height:1.3}td,th{t
 .chk{padding-left:7.5mm;position:relative;margin-top:2.6mm;line-height:1.35}.chk:before{content:"";position:absolute;left:0;top:.6mm;width:3.8mm;height:3.8mm;border:.35mm solid var(--g)}
 .lines li{height:9.6mm;border-bottom:.25mm solid #8ba198}.nb{white-space:nowrap}
 .pile{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm}
+/* full-length articles */
+.body{columns:2;column-gap:9mm;font-size:var(--fs,10.4pt);line-height:1.43}
+.body p{margin:0}.body p+p{text-indent:4mm}.body h3{margin:4mm 0 1mm;break-after:avoid;text-indent:0}.body h3+p,.body .cont{text-indent:0!important}
+.body.first>p:first-child:first-letter{font:400 56pt/.72 'Young Serif';float:left;padding:1.5mm 2mm 0 0;color:var(--t)}
+.body.lc>p:first-child:first-letter{font-size:66pt;line-height:.6;padding-top:0}
+.after{margin-top:8mm}.head+.after{margin-top:0}
+.after .qr{margin-top:0}.fin{display:flex;gap:9mm;align-items:center;border-top:.35mm solid var(--g);padding-top:5mm}.fin>*{flex:1}
+.stack .sp{height:8.5mm;font-size:11.5pt;margin:0 auto}.stack{width:82mm}
+.fill{margin-top:9mm}.fill h2{font-size:26pt;margin-bottom:3mm}.fill>p{font-size:12pt;max-width:130mm}
+.frame{border:.5mm solid var(--g);height:72mm;margin-top:5mm}.big{padding:8mm}.big .cols{font-size:12.5pt;line-height:1.4}
+.own span{display:block;height:12.5mm;border:.5mm solid var(--g);border-radius:.8mm 2mm 2mm .8mm;margin-top:-.5mm}
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;font-size:11.5pt;margin-top:3mm}
+.body p.q{margin:2.5mm 0 2.5mm 5mm;font-style:italic;text-indent:0}.body p.q em{font-style:normal}
+.box p{break-inside:avoid}

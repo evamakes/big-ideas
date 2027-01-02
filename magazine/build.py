@@ -26,17 +26,14 @@ def cl(d): return ''.join(f'<li><b>{n}</b>{clues[w]}{"" if clues[w].endswith(")"
 sub={'sudoku':sud(g,''),'sudoku_solution':sud(sol,'s'),'wordsearch':wsh(0),'wordsearch_solution':wsh(1),'words':''.join(f'<li>{w}</li>' for w in sorted(cfg['wordsearch']['words'])),
  'crossword':cw(0),'crossword_solution':cw(1),'across':cl(0),'down':cl(1)}
 for f in issue.glob('*.svg'): sub[f.stem]=f.read_text()
-if (issue/'story.html').exists(): 
-    # <!--page--> in story.html marks where the story turns the page, mid-paragraph if need be
-    sub['story_a'],sub['story_b']=(issue/'story.html').read_text().split('<!--page-->')
-    sub['story_a']+='</p>';sub['story_b']='<p style="text-indent:0">'+sub['story_b']
+for d in (issue,issue/'private'):
+    for f in d.glob('*.html'):
+        if f.name!='pages.html': sub['full:'+f.stem]=f.read_text()
 for k,v in sub.items(): body=body.replace('{{'+k+'}}',v)
 body=re.sub(r"(?<=\w)'",'’',body)
 body=body.replace('T-shirt','<span class="nb">T-shirt</span>')
 body=re.sub(r'\{\{qr:(.+?)\}\}',qr,body)
 assert '{{' not in body,re.findall(r'\{\{.*?\}\}',body)
-parts=body.split('<section class="page')
-body=parts[0]+''.join(f'<section data-n="{i}" class="page'+x.replace('{#}',str(i)) for i,x in enumerate(parts[1:],1))
 out=here/'.build.html'
 out.write_text(f'<!DOCTYPE html><html lang="en-AU"><meta charset="utf-8"><title>{cfg["title"]}</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><body>{body}</body></html>')
 r=subprocess.run(['node',str(here/'print.js'),str(out),str(issue/cfg['pdf'])]);sys.exit(r.returncode)
