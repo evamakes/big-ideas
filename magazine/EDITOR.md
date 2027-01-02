@@ -3,7 +3,7 @@
 Each issue is about 32 portrait A4 pages: full articles, mostly light and fun with some deeper ones, meant to replace a week of scrolling.
 
 1. **Set up.** `pip install segno ephem`. Node with Playwright and Chromium, and `pdftotext`, must be available. Copy the last issue's folder (`issues/01`) to the next number and rewrite it. Keep the class names and page structure.
-   - **Cover dates run from the Saturday it is delivered to the Sunday of the following weekend**, nine days: issue 01 is 2–10 January 2027, issue 02 is 9–17 January 2027. The horoscope covers the same dates, so give `sky.py` that Saturday.
+   - **Cover dates run Saturday to Friday**, seven days, starting the Saturday it is delivered: issue 01 is 2–8 January 2027, issue 02 is 9–15 January 2027. The horoscope covers the same dates, so give `sky.py` that Saturday. Anything later is labelled "Coming up".
 2. **Choose.** `python3 fetch.py 8` lists the week. Pick 6 or 7 complete articles, 1,000 to 3,000 words each, about two light for every deep one, from at least four publications. At least two from Substack. No two on the same subject. Avoid anything used in an earlier issue.
 3. **Get the full text.** `python3 fulltext.py issues/NN name FEED "title words"`. Read the ends of each saved file in `issues/NN/private/` and delete sign-up lines and social links. Under 400 words usually means a paywalled post: choose something else, never summarise and call it complete. An article saved by the reader as a PDF works too: `python3 fulltext.py issues/NN name saved.pdf`.
 4. **Never retype or reword an article.** `{{full:name}}` in `pages.html` drops the text in untouched. Use the real title, real author and publication date, and the publication's own subheading if there is one.

@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 import ephem
 S='Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split()
 start=dt.datetime.fromisoformat(sys.argv[1]).replace(tzinfo=ZoneInfo('Australia/Sydney')).astimezone(dt.timezone.utc).replace(tzinfo=None)
-end=start+dt.timedelta(days=9)
+end=start+dt.timedelta(days=7)
 def lon(n,t): b=getattr(ephem,n)();b.compute(t,epoch=ephem.Date(t));return math.degrees(ephem.Ecliptic(b,epoch=ephem.Date(t)).lon)
 syd=lambda t:t.replace(tzinfo=dt.timezone.utc).astimezone(ZoneInfo('Australia/Sydney')).strftime('%a %d %b %I:%M %p')
 step=dt.timedelta(minutes=30);move=lambda n,t:(lon(n,t+step)-lon(n,t)+180)%360-180
