@@ -114,7 +114,7 @@ a { color: var(--accent); }
   .tab .n:empty { display: none; }
 }
 .shop-note { border-left: 1px solid var(--line) !important; padding-left: 12px !important; }
-.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
 .shop-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: auto 1fr; transition: border-color .2s; }
 .shop-card:hover { border-color: color-mix(in srgb, var(--tan) 60%, var(--line)); }
 .shop-card .cover { aspect-ratio: 16 / 10; background: var(--sunk); display: grid; place-items: center; overflow: hidden; color: var(--accent); font-family: var(--f-name); font-style: italic; font-size: 2.2rem; text-decoration: none; }
@@ -228,7 +228,7 @@ html.large body { font-size: 17px; }
 .switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .refresh-line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin: 4px 0 0; }
 .alerts code { font-family: var(--f-mono); font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; font-size: 0.8rem; }
-#today-new.picks { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+#today-new.picks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 10px; }
 .det-toggle { justify-self: start; font-size: 0.82rem; color: var(--muted); }
 body.compact .card:not(.open) > :is(.notes, details.more, p.meta, .fb, .price-fb),
 body.compact .card:not(.open) > div:has(> .sw),
@@ -306,7 +306,7 @@ select.plain { border: 1px solid var(--line); background: var(--surface); border
 @media (max-width: 520px) { .more-menu:not(.push) .menu { right: auto; left: 0; } }
 .restock-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 330px; }
 @media (max-width: 520px) { .restock-tools { grid-column: 1 / -1; justify-content: flex-start; max-width: none; } }
-.sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 18px; margin: 0; }
+.sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px 18px; margin: 0; }
 .sizes dt { font-size: 0.72rem; letter-spacing: 0.01em; text-transform: none; color: var(--muted); }
 .sizes dd { margin: 2px 0 0; }
 .gap { margin: 0; border-left: 2px solid var(--accent); padding-left: 10px; display: grid; gap: 2px; font-size: 0.92rem; }
@@ -368,7 +368,7 @@ img[data-zoom] { cursor: zoom-in; }
 .zoom-stage.big img { max-width: none; max-height: none; width: 220%; cursor: zoom-out; }
 .zoom-x { position: absolute; top: 8px; right: 8px; z-index: 2; background: var(--surface); border-radius: 999px; }
 .zoom-f { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; min-height: 56px; box-sizing: border-box; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 .card:hover { border-color: color-mix(in srgb, var(--tan) 60%, var(--line)); }
 .card { background: var(--surface); border: 1px solid var(--line); transition: border-color .2s; border-radius: var(--r); padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .card.faded { opacity: 0.62; }
@@ -401,7 +401,7 @@ details.more summary { cursor: pointer; color: var(--muted); font-weight: 600; }
 .stack-group { display: grid; gap: 10px; }
 .stack-group > .gh { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .stack-group > .gh h3 { font-family: var(--f-display); font-style: italic; font-weight: 500; font-size: 1.15rem; }
-.stack-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.stack-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
 .sitem { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; grid-template-columns: 64px 1fr; gap: 12px; min-width: 0; }
 .sitem .thumb { width: 64px; height: 64px; }
 .sitem .body { min-width: 0; display: grid; gap: 4px; align-content: start; }
@@ -424,7 +424,7 @@ textarea { resize: vertical; min-height: 44px; }
 .ai-out .by { display: block; font-size: 0.72rem; text-transform: none; letter-spacing: 0.01em; color: var(--muted); margin-bottom: 6px; white-space: normal; }
 
 /* Wardrobe */
-.closet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.closet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 14px; }
 .piece { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: grid; grid-template-rows: 1fr auto; min-width: 0; }
 .piece-open { border: 0; background: none; padding: 0; display: grid; align-content: start; cursor: pointer; text-align: left; color: inherit; font: inherit; min-width: 0; }
 .today-add { margin: 0 12px 12px; border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
@@ -439,7 +439,7 @@ textarea { resize: vertical; min-height: 44px; }
 .piece .img span { font-family: var(--f-display); font-style: italic; font-size: 1.1rem; color: var(--muted); padding: 10px; text-align: center; }
 .piece .cap { padding: 10px 12px; display: grid; gap: 2px; }
 .piece .cap b { font-size: 0.9rem; overflow-wrap: anywhere; }
-.outfits { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.outfits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .outfit { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 10px; min-width: 0; }
 .outfit-items { display: flex; gap: 8px; flex-wrap: wrap; }
 .mini { width: 64px; display: grid; gap: 4px; font-size: 0.7rem; color: var(--muted); text-align: center; }
@@ -515,7 +515,7 @@ dialog::backdrop { background: rgb(20 16 26 / 0.45); }
 
 /* Style me */
 .style-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
-.me-tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.me-tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
 .me-tag { display: grid; gap: 2px; background: var(--sunk); border-radius: 10px; padding: 10px 12px; }
 .me-tag b { font-family: var(--f-display); font-size: 1.15rem; font-weight: 500; }
 .me-tag .meta { font-size: 0.78rem; line-height: 1.35; }
@@ -524,7 +524,7 @@ dialog::backdrop { background: rgb(20 16 26 / 0.45); }
 .palette { display: flex; gap: 6px; flex-wrap: wrap; }
 .palette span { display: grid; justify-items: center; gap: 3px; font-size: 0.68rem; color: var(--muted); width: 56px; text-align: center; line-height: 1.15; }
 .palette i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: block; }
-.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); grid-auto-rows: max-content; align-items: start; gap: 8px; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 92px), 1fr)); grid-auto-rows: max-content; align-items: start; gap: 8px; }
 .fb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .fb .reasons { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
 .fb .chip.sm { font-size: 0.78rem; padding: 3px 10px; }
@@ -565,7 +565,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
 .board { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px; align-items: start; }
 .board .me { aspect-ratio: 3 / 5; max-width: 100%; border-radius: 10px; overflow: hidden; background: var(--sunk); display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0; }
 .board .me img { width: 100%; height: 100%; object-fit: cover; }
-.board .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.board .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: 10px; }
 .flip { display: grid; gap: 10px; }
 .frow { display: grid; grid-template-columns: 64px 34px minmax(0, 1fr) 34px; gap: 8px; align-items: center; }
 .frow .lab { font-size: 0.72rem; text-transform: none; letter-spacing: 0.01em; color: var(--muted); font-weight: 600; }
@@ -623,6 +623,201 @@ details.dna[open] > summary { margin-bottom: 10px; }
   .card, .piece, .sitem { transition: border-color .15s ease; }
   .card:hover, .piece:hover, .sitem:hover { border-color: var(--muted); }
 }
+/* Narrow screens, and the Curio tab inside the 2027 planner: nothing squashes or spills */
+.card-top { grid-template-columns: 72px minmax(0, 1fr); }
+.card-top .stars { flex-wrap: wrap; }
+main.wrap > :empty { display: none; }
+@media (max-width: 345px) {
+  .subnav, .glance { margin-bottom: 0; }
+  #looks-block { padding: 14px 8px; }
+  #looks-block .block-h { padding-inline: 6px; }
+  .outfit { padding: 12px 10px; }
+  .outfit .btn.small { padding-inline: 8px; }
+  .card .star { min-width: 28px; }
+  .card .star-l { margin-left: 8px; }
+}
+
+/* ---------- One quiet pattern for every list: picture, name, one line. Tap a row for the rest ---------- */
+main.wrap { padding-block: 14px 64px; gap: 16px; }
+.panel { gap: 18px; }
+#banner:empty { display: none; }
+.subnav { margin: 0; gap: 2px; }
+.subnav .chip { border-color: transparent; padding: 6px 11px; font-size: 0.9rem; font-weight: 500; }
+.subnav .chip[aria-pressed="true"], .subnav .chip[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.glance { margin: 0; }
+.toolbar { gap: 10px; }
+.toolbar:not(:has(.chips > *, .tools > :not([hidden]))) { display: none; }
+.link { min-height: 32px; }
+
+/* Add bar: one field at rest, the choices appear when you tap it */
+#quick { border-radius: 14px; padding: 5px 6px 5px 16px; }
+#quick:not(.on) > :not(#quick-in) { display: none; }
+#quick:not(.on) #quick-in { grid-column: 1 / -1; }
+
+/* Sections sit on the page with a rule above, not in boxes */
+.block { background: none; border: 0; border-top: 1px solid color-mix(in srgb, var(--tan) 55%, transparent); border-radius: 0; padding: 16px 0 6px; gap: 10px; }
+.block-h { align-items: center; }
+.block-h .link { font-size: 0.84rem; }
+[data-panel="today"]:not([hidden]) { gap: 18px; }
+[data-panel="today"] > #alerts-block { border-top: 0; padding-top: 4px; }
+.coll-h, .stack-group > .gh { border-bottom: 0; padding-bottom: 0; }
+.stack-group { gap: 4px; }
+.stack-group > .gh h3 { font-style: normal; font-size: 1.1rem; }
+
+/* Rows */
+.alerts li { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; padding: 11px 0; }
+.alerts li:first-child { padding-top: 4px; }
+.alerts .thumb { width: 48px; height: 48px; }
+.alerts li > .tools { grid-column: auto; gap: 2px; flex-wrap: nowrap; justify-content: flex-end; }
+.alerts .what { font-size: 0.9rem; gap: 3px; }
+.alerts .what b { font-size: 0.95rem; }
+.alerts .what .clamp1, .alerts .what .clamp2 { overflow-wrap: anywhere; }
+.line { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.line > .pill, .line > code { flex: none; }
+.line .meta a { color: inherit; }
+.x, summary.x { min-width: 36px; min-height: 40px; display: inline-grid; place-items: center; list-style: none; font-size: 1.25rem; color: var(--muted); }
+.glimpse { display: flex; align-items: center; gap: 8px; min-width: 0; margin-top: 2px; }
+.glimpse > b { font-weight: 600; }
+.glimpse > .pill { flex: none; }
+.g-stars { color: var(--tan); font-size: 0.68rem; letter-spacing: 1px; margin-left: auto; }
+
+.tap { position: relative; }
+body:not(.compact) .det-row, body:not(.compact) .tap .glimpse, .tap.open .glimpse { display: none; }
+.det-row { position: absolute; z-index: 2; border: 0; background: none; cursor: pointer; padding: 0; top: 0; right: 0; bottom: 0; left: 76px; border-radius: 8px; }
+.det-row::after { content: ""; position: absolute; right: 6px; top: 50%; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg); }
+.tap.open > .det-row { left: auto; bottom: auto; width: 44px; height: 44px; }
+.tap.open > .det-row::after { right: 16px; transform: translateY(-20%) rotate(-135deg); }
+body.compact .tap .card-title, body.compact .sitem.tap .body, body.compact .shop-card.tap .body { padding-right: 24px; }
+body.compact .card.tap:not(.open) > :not(.card-top, .det-row),
+body.compact .card.tap:not(.open) .card-title > :is(.stars, .pills),
+body.compact .sitem.tap:not(.open) > .actions,
+body.compact .sitem.tap:not(.open) .body > :not(b, .meta, .pills),
+body.compact .sitem.tap:not(.open) .body > a.meta,
+body.compact .tap:not(.open) .x-open,
+body.compact .shop-card.tap:not(.open) .body > :not(h3, .glimpse) { display: none; }
+
+body.compact :is(.cards, .stack-list, .shop-grid) { align-items: start; gap: 0 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+body.compact .tap { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 11px 0; }
+body.compact .tap.open { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; margin: 6px 0 10px; box-shadow: 0 6px 20px rgb(0 0 0 / .05); }
+body.compact .tap.open > .det-row { top: 4px; right: 4px; }
+body.compact .card.tap .card-top, body.compact .sitem.tap { grid-template-columns: 60px minmax(0, 1fr); align-items: center; }
+body.compact .sitem.tap.open, body.compact .tap.open .card-top { align-items: start; }
+body.compact .tap .thumb { width: 60px; height: 60px; }
+body.compact .sitem.tap .body { gap: 2px; }
+body.compact .shop-card.tap { display: grid; grid-template: auto / 60px minmax(0, 1fr); gap: 12px; align-items: center; overflow: visible; }
+body.compact .shop-card.tap.open { align-items: start; }
+body.compact .shop-card.tap .cover { width: 60px; height: 60px; aspect-ratio: auto; border-radius: 8px; font-size: 1.3rem; }
+body.compact .shop-card.tap .body { padding: 0 24px 0 0; gap: 2px; }
+body.compact .shop-card.tap.open .body { gap: 8px; }
+.tap.open .sale { background: none; border-top: 1px solid var(--line); border-radius: 0; padding: 10px 0 0; }
+.btn.ghost[data-act="shop-watch"][aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.sale-bar { background: none; border: 0; padding: 0; margin: 0; }
+.tap .actions, .outfit .actions { border-top: 0; padding-top: 2px; align-items: center; }
+.tap:has(.more-menu[open]) { z-index: 20; }
+.tap .more-menu .menu .btn, .alerts .more-menu .menu .btn { border: 0; justify-content: flex-start; }
+.more-menu .menu { gap: 0; }
+@media (max-width: 520px) { .alerts .more-menu .menu { left: auto; right: 0; } }
+
+/* Wants */
+.filters { margin: 0; }
+.filters > summary { justify-content: space-between; flex-wrap: wrap; }
+.filters > summary #wants-filter-sum { flex-basis: 100%; }
+.filters > summary #wants-filter-sum:empty { display: none; }
+.otw { margin: 0; }
+.otw .eyebrow { margin: 0 0 6px; }
+.otw .card { background: var(--accent-soft); border: 0; padding: 12px; gap: 8px; }
+.otw .card .thumb { width: 48px; height: 48px; } .otw .card-top { grid-template-columns: 48px minmax(0, 1fr); }
+.otw .actions { border: 0; padding: 0; }
+.aside-block { margin: 0; }
+
+/* Gifts */
+.gift-block { margin: 0; }
+.gift-dates { margin: 0; }
+.gift-sub { margin: 10px 0 2px; }
+.gift-notes { gap: 0; }
+.gift-notes li { background: none; border-radius: 0; border-top: 1px solid var(--line); padding: 4px 0; min-height: 44px; }
+.gift-notes li > span:first-child { min-width: 0; }
+.gift-notes .tools .link { color: var(--muted); font-weight: 500; font-size: 0.82rem; }
+.more-link { justify-self: start; margin-top: 4px; }
+.gift-shops li { align-items: center; }
+
+/* Filters scroll in one line on a phone rather than stacking */
+@media (max-width: 700px) {
+  :is(#shops-chips, #wardrobe-chips, #wardrobe-occ, #finds-chips, #wants-chips, #board-occ, #board-weather, #pick-chips, #home-spaces, #vis-chips) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  :is(#board-occ, #board-weather) { max-width: 100vw; }
+  .chips > * { flex: none; }
+  .toolbar > div { min-width: 0; width: 100%; }
+  .outfits { display: flex; overflow-x: auto; gap: 12px; margin-inline: -16px; padding-inline: 16px; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; align-items: start; }
+  .outfits > .outfit { flex: 0 0 min(84%, 320px); scroll-snap-align: start; }
+}
+.search-in { width: 100%; }
+
+/* Wardrobe: the clothes do the talking */
+.closet { gap: 18px 12px; }
+.piece { background: none; border: 0; border-radius: 0; overflow: visible; position: relative; align-content: start; grid-template-rows: none; }
+.piece .img { border-radius: 8px; }
+.piece .cap { padding: 8px 30px 0 0; }
+.piece .cap .meta { font-size: 0.8rem; }
+.piece .cap .pills { display: none; }
+.tag-t { justify-self: start; border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; font-size: 1.15rem; min-height: 32px; min-width: 40px; text-align: left; padding: 0; }
+.piece .occ, .piece .today-add { display: none; }
+.piece.open .occ { display: flex; padding: 4px 0 8px; }
+.piece.open .today-add { display: block; margin: 0 0 6px; }
+.occ-t { text-transform: none; letter-spacing: 0; font-size: 0.78rem; padding: 4px 9px; }
+
+/* Style */
+.outfit { padding: 12px; }
+.outfit .mini { width: 58px; } .outfit .mini .img { width: 58px; height: 72px; }
+details.more.fbx { flex-basis: 100%; }
+.gaps li { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; }
+.gaps .meta.clamp2 { cursor: pointer; }
+
+/* finer points */
+.subnav .chip { padding: 6px 9px; }
+.panel > .block:first-child, .panel > div:first-child > .block:first-child { border-top: 0; padding-top: 0; }
+.block { grid-template-columns: minmax(0, 1fr); }
+.filters > summary { align-items: center; }
+.filters > summary .link { display: inline-flex; align-items: center; }
+.alerts .what .meta code { margin-right: 2px; }
+.sale-bar { flex-wrap: nowrap; }
+.sale-bar .meta { min-width: 0; }
+.sale-bar .link { flex: none; }
+.shop-card.seen { opacity: 1; }
+.gift-block + .gift-block { margin-top: 18px; }
+.gift-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.gift-add input { grid-column: 1 / -1; grid-row: 1; }
+.gift-add select { justify-self: start; }
+#finds-chips:has(> :only-child) { display: none; }
+.closet .tag-t { grid-area: 1 / 1; align-self: end; justify-self: end; text-align: right; z-index: 1; }
+.piece .piece-open { grid-area: 1 / 1; }
+.piece .cap { min-height: 44px; align-content: start; }
+.bin li.amz-row { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 10px 0; align-items: center; }
+#amz-list { gap: 0; }
+.amz-row .what { grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+.amz-row .what > :not(.amz-tools) { grid-column: 1; }
+.amz-row .amz-tools { grid-column: 2; grid-row: 1 / 3; margin: 0; flex-wrap: nowrap; }
+.amz-row .what:has([aria-expanded="true"]) .amz-tools { grid-column: 1 / -1; grid-row: auto; flex-wrap: wrap; margin-top: 8px; }
+details.shelf { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; }
+.me-tag { align-content: start; }
+@media (max-width: 700px) {
+  .me-tags { grid-template-columns: minmax(0, 1fr); }
+  .board, .flip { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+}
+
+#welcome:empty, #today-new:empty { display: none; }
+.nowrap { white-space: nowrap; }
+.prefs-d .prefs { margin-top: 10px; }
+#toast { left: 16px; right: 16px; transform: none; width: fit-content; max-width: min(480px, calc(100vw - 32px)); margin-inline: auto; border-radius: 14px; }
+@media (max-width: 700px) { :is(#board-occ, #board-weather) { width: calc(100vw - 32px); max-width: none; margin-inline: 0; padding-inline: 0; } }
+.closet { grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); }
+.alerts .what > .meta { overflow-wrap: anywhere; }
+@media (max-width: 345px) {
+  #looks-block { padding: 0; } #looks-block .block-h { padding-inline: 0; }
+  .alerts li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; }
+  .alerts .thumb { width: 40px; height: 40px; }
+  .alerts .line { flex-wrap: wrap; row-gap: 2px; }
+  .g-stars { display: none; }
+}
 </style>
 
 <header class="top">
@@ -671,16 +866,16 @@ details.dna[open] > summary { margin-bottom: 10px; }
   <section class="panel" data-panel="today">
     <div id="welcome"></div>
     <section class="block" id="alerts-block">
-      <div class="block-h"><h2>Price &amp; stock <button class="info" data-act="tip" data-tip="Price drops, sales, codes and stock changes on the things you want. Prices include delivery to you." aria-label="What is this?">ⓘ</button></h2><button class="link" data-tab="wants">Wants →</button></div>
+      <div class="block-h"><h2>Price &amp; stock</h2><button class="link" data-tab="wants">Wants →</button></div>
       <ul class="alerts" id="alerts"></ul>
     </section>
     <section class="block" id="shop-block">
-      <div class="block-h"><h2>To rebuy <button class="info" data-act="tip" data-tip="Skincare, makeup and hair you are running low on, plus your Amazon list, with the cheapest way to buy them." aria-label="What is this?">ⓘ</button></h2><span class="tools"><span class="meta" id="shop-total"></span><button class="btn small ghost" data-act="restock-prices" id="restock-btn">Check prices now</button></span></div>
+      <div class="block-h"><h2>To rebuy</h2><span class="tools"><span class="meta" id="shop-total"></span><button class="link" data-act="restock-prices" id="restock-btn">Check prices</button></span></div>
       <ul class="alerts" id="shop-list"></ul>
       <div id="shop-bundles"></div>
     </section>
     <section class="block" id="sales-block">
-      <div class="block-h"><h2>Sales <button class="info" data-act="tip" data-tip="Sales and codes at the shops you watch. Open Shopping, then Shops, and tap Watch sales on a shop to add it." aria-label="What is this?">ⓘ</button></h2><button class="link" data-tab="shops">Shops →</button></div>
+      <div class="block-h"><h2>Sales</h2><button class="link" data-tab="shops">Shops →</button></div>
       <ul class="alerts" id="today-sales"></ul>
     </section>
     <section class="block" id="new-block" hidden>
@@ -698,7 +893,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
 
   <!-- WANTS -->
   <section class="panel" data-panel="wants" hidden>
-    <details class="filters" id="wants-filter"><summary><span class="btn small ghost">Filter &amp; sort</span><span class="meta" id="wants-filter-sum"></span></summary>
+    <details class="filters" id="wants-filter"><summary><span class="meta" id="wants-glance"></span><span class="link">Filter &amp; sort</span><span class="meta" id="wants-filter-sum"></span></summary>
     <div class="toolbar">
       <div class="chips" id="wants-chips"></div>
       <div class="tools">
@@ -739,8 +934,8 @@ details.dna[open] > summary { margin-bottom: 10px; }
       <button class="btn primary" type="submit">Save</button>
     </form>
     <div class="sale-bar" id="sale-bar" hidden>
-      <div><p class="eyebrow">Sale watch</p><p class="meta" id="sale-status" style="margin:2px 0 0"></p></div>
-      <button class="btn small" id="sale-sweep" data-act="sale-sweep">Check sales now</button>
+      <p class="meta" id="sale-status" style="margin:0"></p>
+      <button class="link" id="sale-sweep" data-act="sale-sweep">Check now</button>
     </div>
     <div class="toolbar"><div class="chips" id="shops-chips"></div></div>
     <div class="shop-grid" id="shops-list"></div>
@@ -772,8 +967,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
 
   <!-- WARDROBE -->
   <section class="panel" data-panel="wardrobe" hidden>
-    <div class="section-h"><h2>In my wardrobe</h2></div>
-    <div class="toolbar">
+        <div class="toolbar">
       <div style="display:grid;gap:8px"><input type="search" id="ward-q" class="search-in" placeholder="Search your wardrobe: brand, colour, piece…" aria-label="Search your wardrobe"><div class="chips" id="wardrobe-chips"></div><div class="chips" id="wardrobe-occ"></div></div>
       <div class="tools"><input type="file" id="bulk-wardrobe" accept="image/*" multiple hidden></div>
     </div>
@@ -1397,7 +1591,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const nWants = activeWants().length, nFinds = newFinds().length + live('briefs').length, nAmazon = live('basket').filter(b => !b.ordered).length;
     const needs = (c) => live(c).filter(x => !INACTIVE.includes(statusOf(x)) && ['out', 'low'].includes(x.supply)).length;
     const nWantAlert = activeWants().filter(w => { try { return homeAlertsOf(w).length > 0; } catch (e) { return false; } }).length;
-    const subCount = { wants: nWantAlert, finds: newFinds().length, amazon: nAmazon, shops: live('shops').filter(x => x.watch && x.sale?.status === 'on').length, skin: needs('routine'), makeup: needs('beauty'), hair: needs('hair') };
+    const subCount = { wants: nWantAlert, finds: newFinds().length, amazon: nAmazon, shops: live('shops').filter(x => x.watch && saleStatusOf(x) === 'on').length, skin: needs('routine'), makeup: needs('beauty'), hair: needs('hair') };
     $('#subnav').hidden = !grp;
     $('#subnav').innerHTML = grp ? TAB_GROUPS[grp].map(([k, l]) => `<button class="chip" role="tab" aria-pressed="${k === S.tab}" data-tab="${k}">${l}${subCount[k] ? ` <span class="n">${subCount[k]}</span>` : ''}</button>`).join('') : '';
     { const on = $('#subnav [aria-pressed="true"]'), sn = $('#subnav'); if (on && sn.scrollWidth > sn.clientWidth) sn.scrollLeft = Math.max(0, on.offsetLeft - sn.offsetLeft - 16); }
@@ -1417,7 +1611,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     $('#n-mine').textContent = '';
     $$('.needs-img').forEach(el => el.hidden = !S.canImages);
     $('#quick').hidden = !db || !canWrite || ['bin', 'inspo', 'style', 'mystyle', 'vision', 'settings', 'gifts'].includes(S.tab);
-    $('#shop-form').hidden = !db || !canWrite;
+    $('#shop-form').hidden = true; // the add bar at the top saves shops too
     $('#deals-all').hidden = !canResearch() || !activeWants().length;
     renderGlance();
     if (!S.quickTouched || S.quickTab !== S.tab) {
@@ -1467,7 +1661,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     $('#gsearch').hidden = !S.searchOpen;
     $('#search-link').setAttribute('aria-expanded', String(!!S.searchOpen));
     renderSearch();
-    $('#welcome').innerHTML = store.get('edit.welcome') || !db ? '' : `<div class="welcome"><b>Welcome to Curio</b><ol><li><b>Add</b> anything you want or own with the bar above: a name, a link or a screenshot.</li><li><b>Claude finds</b> the best delivered price, codes and sales, and keeps checking.</li><li><b>Home</b> tells you when something changes. Rate wants with stars so Curio knows what matters most.</li></ol><button class="btn small" data-act="welcome-ok">Got it</button></div>`;
+    $('#welcome').innerHTML = store.get('edit.welcome') || !db || live('wishlist').length > 5 ? '' : `<div class="welcome"><b>Welcome to Curio</b><ol><li><b>Add</b> anything you want or own with the bar above: a name, a link or a screenshot.</li><li><b>Claude finds</b> the best delivered price, codes and sales, and keeps checking.</li><li><b>Home</b> tells you when something changes. Rate wants with stars so Curio knows what matters most.</li></ol><button class="btn small" data-act="welcome-ok">Got it</button></div>`;
   }
   const WHERE = (c, x) => c === 'wishlist' ? (x.status === 'bought' ? thingTab(x.category) : 'wants') : c === 'inspo' ? (x.kind === 'life' ? 'vision' : x.kind === 'fit' ? 'style' : 'inspo') : ({ finds: 'finds', briefs: 'finds', routine: 'skin', beauty: 'makeup', hair: 'hair', wardrobe: 'wardrobe', basket: 'amazon', shops: 'shops' })[c] || 'today';
   const WHERE_LABEL = { wants: 'Wants', finds: 'Ideas', skin: 'Skin', makeup: 'Makeup', hair: 'Hair', wardrobe: 'Wardrobe', amazon: 'Amazon list', shops: 'Shops', vision: 'Vision board', inspo: 'Inspo', style: 'Style me', home: 'House', tech: 'Tech', wellness: 'Wellness' };
@@ -1519,21 +1713,21 @@ details.dna[open] > summary { margin-bottom: 10px; }
     $('#alerts-block').hidden = !uniq.length && wants.length > 0;
     $('#alerts').innerHTML = uniq.length ? uniq.slice(0, 7).map(({ w, a }) => `
       <li>${dealUrl(w) ? `<a href="${esc(dealUrl(w))}" target="_blank" rel="noopener">${thumb(w)}</a>` : thumb(w)}
-        <span class="what">${dealUrl(w) ? `<a class="plain" href="${esc(dealUrl(w))}" target="_blank" rel="noopener"><b>${esc(shortOf(w))}</b></a>` : `<b>${esc(shortOf(w))}</b>`}<span class="pills"><span class="pill ${a.tone}">${esc(a.label)}</span><span class="meta">${esc(a.detail)}</span>${(() => { const fp = freshPromo(w); return fp && promoLabel(fp) !== a.label ? `<span class="pill accent">${esc(promoLabel(fp))}</span>${fp.code ? `<code>${esc(fp.code)}</code>` : ''}<span class="meta">${esc(fp.text || '')}${fp.ends ? ` · ends ${esc(endDate(fp.ends))}` : ''}</span>` : ''; })()}</span></span>
-        <span class="tools">${dealUrl(w) ? `<a class="btn small ghost" href="${esc(dealUrl(w))}" target="_blank" rel="noopener">${priceInfo(w).best?.shop ? `Shop at ${esc(String(priceInfo(w).best.shop).split(' (')[0])} ↗` : 'Shop ↗'}</a>` : ''}${canWrite ? `<button class="btn small ghost" data-act="alert-dismiss" data-id="${esc(w.id)}" data-v="${esc(a.label)}">Dismiss</button>` : ''}</span></li>`).join('')
+        <span class="what">${dealUrl(w) ? `<a class="plain" href="${esc(dealUrl(w))}" target="_blank" rel="noopener"><b>${esc(shortOf(w))}</b></a>` : `<b>${esc(shortOf(w))}</b>`}<span class="line" title="${esc(a.detail)}"><span class="pill ${a.tone}">${esc(a.label)}</span>${a.tone === 'good' && priceInfo(w).last != null ? `<span class="meta nowrap">${shortMoney(priceInfo(w).last)}</span>` : ''}</span>${a.tone === 'good' && priceInfo(w).last != null ? '' : `<span class="meta clamp2">${esc(a.detail)}</span>`}${(() => { const fp = freshPromo(w); return fp && fp.code && !/too big a spend|not worth/i.test(fp.text || '') ? `<span class="meta clamp2"><code>${esc(fp.code)}</code> ${esc(String(fp.text || '').replace(fp.code + ': ', ''))}</span>` : ''; })()}</span>
+        <span class="tools">${dealUrl(w) ? `<a class="btn small ghost" href="${esc(dealUrl(w))}" target="_blank" rel="noopener">Shop ↗</a>` : ''}${canWrite ? `<button class="x" data-act="alert-dismiss" data-id="${esc(w.id)}" data-v="${esc(a.label)}" aria-label="Dismiss ${esc(shortOf(w))}" title="Dismiss">×</button>` : ''}</span></li>`).join('')
       : `<li style="display:block"><span class="meta">${wants.length ? 'No price or stock changes on your wants.' : 'Add things you want. Price drops, sales and low stock show up here.'}</span></li>`;
 
     // Sales at the shops you watch, and new arrivals from them
     const watched = live('shops').filter(x => x.watch);
-    const sales = watched.filter(x => ['on', 'soon'].includes(x.sale?.status) && saleIsNew(x)).sort((a, b) => (a.sale.status === 'on' ? 0 : 1) - (b.sale.status === 'on' ? 0 : 1));
+    const sales = watched.filter(x => saleStatusOf(x) !== 'none' && saleIsNew(x)).sort((a, b) => (saleStatusOf(a) === 'on' ? 0 : 1) - (saleStatusOf(b) === 'on' ? 0 : 1));
     const dd = (d) => d ? new Date(String(d).slice(0, 10) + 'T00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : '';
     const sw = S.meta.salewatch || {};
     $('#sales-block').hidden = !sales.length;
-    $('#today-sales').innerHTML = sales.length ? sales.map(x => { const sl = x.sale, c = (sl.codes || [])[0]; return `<li>${thumb(x)}
-        <span class="what"><b>${esc(x.name || 'Shop')}</b><span class="pills"><span class="pill ${sl.status === 'on' ? 'good' : 'warn'}">${sl.status === 'on' ? 'On sale' : 'Coming'}</span>${c ? `<code>${esc(c.code)}</code>` : ''}<span class="meta">${esc(sl.status === 'on' ? (sl.endsAt ? 'ends ' + dd(sl.endsAt) : '') : (sl.startsAt ? 'starts ' + dd(sl.startsAt) : ''))}</span></span>${sl.headline ? `<span class="meta clamp1">${esc(sl.headline)}</span>` : ''}${(() => { const np = newPicksOf(x); return x.saleSeen && x.saleSeen.sig === saleSig(sl) && np.length ? `<span class="meta"><b>${np.length} new ${np.length === 1 ? 'pick' : 'picks'}</b> since you looked</span>` : ''; })()}</span>
-        <span class="tools">${safeUrl(sl.url || x.url) ? `<a class="btn small ghost" href="${esc(sl.url || x.url)}" target="_blank" rel="noopener">See sale ↗</a>` : ''}${canWrite ? `<button class="btn small ghost" data-act="sale-seen" data-id="${esc(x.id)}">Seen it</button>` : ''}</span></li>`; }).join('')
+    $('#today-sales').innerHTML = sales.length ? sales.map(x => { const sl = x.sale, on = saleStatusOf(x) === 'on', c = (sl.codes || []).find(k => isCode(k.code)), np = newPicksOf(x), when = on ? (sl.endsAt ? 'Ends ' + dd(sl.endsAt) : '') : (sl.startsAt ? 'Starts ' + dd(sl.startsAt) : 'Coming soon'); return `<li>${thumb(x)}
+        <span class="what"><b>${esc(x.name || 'Shop')}</b><span class="clamp2">${esc(sl.headline || 'Sale on now')}</span>${when || c ? `<span class="line">${c ? `<code>${esc(c.code)}</code>` : ''}<span class="meta">${esc(when)}</span></span>` : ''}${x.saleSeen && x.saleSeen.sig === saleSig(sl) && np.length ? `<span class="meta">${np.length} new ${np.length === 1 ? 'pick' : 'picks'} since you looked</span>` : ''}</span>
+        <span class="tools">${safeUrl(sl.url || x.url) ? `<a class="btn small ghost" href="${esc(sl.url || x.url)}" target="_blank" rel="noopener">Shop ↗</a>` : ''}${canWrite ? `<button class="x" data-act="sale-seen" data-id="${esc(x.id)}" aria-label="Seen it: hide ${esc(x.name || 'this sale')} until something changes" title="Seen it">×</button>` : ''}</span></li>`; }).join('')
       : `<li style="display:block"><span class="meta">${watched.length ? `No sales yet at the ${watched.length} shops you watch${sw.lastRun ? ` · checked ${esc(ago(sw.lastRun))}` : ''}.` : 'Tap Watch sales on a shop to see its sales here.'}</span></li>`;
-    const fresh = watched.flatMap(x => ((x.newIn || {}).items || []).filter(it => !(x.hiddenPicks || []).includes(pickKey(it))).map(it => ({ ...it, _shop: x.name, _sid: x.id }))).slice(0, 8);
+    const fresh = watched.flatMap(x => ((x.newIn || {}).items || []).filter(it => !(x.hiddenPicks || []).includes(pickKey(it))).map(it => ({ ...it, _shop: x.name, _sid: x.id }))).slice(0, 6);
     $('#new-block').hidden = !fresh.length;
     $('#today-new').innerHTML = fresh.map(pk => { const src = photoSrc(pk); return `<a ${safeUrl(pk.url) ? `href="${esc(pk.url)}" target="_blank" rel="noopener"` : ''} title="${esc(pk.why || '')}"><span class="im">${src ? `<img src="${esc(src)}" alt="" loading="lazy"${zoomAttr(pk)}>` : esc((pk.name || '?').slice(0, 1))}</span><span class="meta">${esc(pk._shop || '')}</span><span>${esc(pk.name || '')}</span><span><b>${fmt(pk.price)}</b></span></a>`; }).join('');
 
@@ -1643,7 +1837,6 @@ details.dna[open] > summary { margin-bottom: 10px; }
           <div class="card-title">
             <h3>${esc(shortOf(w))}</h3>
             <span class="meta clamp1">${esc([w.brand, fullOf(w), w.variant].filter(Boolean).join(' · '))}</span>
-            <div class="pills"><span class="pill accent">On the way</span></div>
           </div>
         </div>
         <p class="otw-line">${esc(['Ordered' + (w.orderedFrom ? ' from ' + w.orderedFrom : ''), when, w.orderedPrice ? fmt(w.orderedPrice) + ' delivered' : '', eta ? 'arrives by ' + eta : ''].filter(Boolean).join(' · '))}</p>
@@ -1673,7 +1866,8 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const colourCtl = vs.length > 1
       ? `<span class="meta">${optWord}</span><div class="col-pick" role="group" aria-label="Pick up to 3 ${many}">${canWrite ? `<button type="button" class="chip sm" data-act="pick-col-any" data-id="${esc(w.id)}" aria-pressed="${anyC}">Any</button>` : ''}${vs.map((v, i) => `<button type="button" class="chip sm col-chip" data-act="pick-col" data-id="${esc(w.id)}" data-i="${i}" aria-pressed="${isOn(v.name)}" title="${esc(v.note || v.name)}">${v.hex ? `<i style="background:${esc(v.hex)}"></i>` : ''}${esc(v.name)}</button>`).join('')}</div><span class="meta col-hint">${anyC ? `Any ${optWord.toLowerCase()}, cheapest wins` : chosen.length > 1 ? `Cheapest of your ${chosen.length}` : 'Tap up to 3'}</span>`
       : `<span class="meta">Colour</span>${chip('pref-colour', 'exact', !anyC, w.variant ? `${w.variant} only` : 'This colour only')}${chip('pref-colour', 'any', anyC, 'Any colour')}`;
-    return `<div class="prefs">${hasColours ? `<div class="pref-g">${colourCtl}</div>` : ''}${refurbable ? `<div class="pref-g"><span class="meta">Condition</span>${chip('pref-cond', 'new', !anyN, 'New only')}${chip('pref-cond', 'any', anyN, 'Refurb OK')}</div>` : ''}${w.brand ? `<div class="pref-g"><span class="meta">Model</span>${chip('pref-model', 'exact', w.modelMode !== 'any', w.model ? `${w.model} only` : 'This model only')}${chip('pref-model', 'any', w.modelMode === 'any', 'Any version')}</div>` : ''}</div>`;
+    const sumUp = [hasColours ? (anyC ? `Any ${optWord.toLowerCase()}` : chosen.join(', ')) : '', refurbable ? (anyN ? 'Refurb OK' : 'New only') : '', w.brand ? (w.modelMode === 'any' ? 'Any version' : 'This model') : ''].filter(Boolean).join(' · ');
+    return `<details class="more fbx prefs-d" data-k="p${esc(w.id)}"${(S.fbx || new Set()).has('p' + w.id) ? ' open' : ''}><summary>Preferences <span class="meta">${esc(sumUp)}</span></summary><div class="prefs">${hasColours ? `<div class="pref-g">${colourCtl}</div>` : ''}${refurbable ? `<div class="pref-g"><span class="meta">Condition</span>${chip('pref-cond', 'new', !anyN, 'New only')}${chip('pref-cond', 'any', anyN, 'Refurb OK')}</div>` : ''}${w.brand ? `<div class="pref-g"><span class="meta">Model</span>${chip('pref-model', 'exact', w.modelMode !== 'any', w.model ? `${w.model} only` : 'This model only')}${chip('pref-model', 'any', w.modelMode === 'any', 'Any version')}</div>` : ''}</div></details>`;
   }
   const PROMO_KIND = { code: 'Code', multibuy: 'Buy more, save', gwp: 'Gift with purchase', spend: 'Spend & save', bundle: 'Bundle', pricematch: 'Price match', cashback: 'Cashback', giftcard: 'Gift cards', sale: 'Sale' };
   const promoLabel = (d) => d.kind === 'multibuy' && /2\s*for\s*1|buy one get one|bogo/i.test(d.text || '') ? '2 for 1' : PROMO_KIND[d.kind] || (d.code ? 'Code' : 'Deal');
@@ -1691,7 +1885,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
   const freshPromo = (x) => savingsOf(x).find(d => ['code', 'multibuy', 'gwp', 'spend', 'bundle'].includes(d.kind || (d.code ? 'code' : '')) && d.verified !== false && (!d.found || Date.now() - Date.parse(d.found) < 3 * 864e5) && (d.found || (x.dealsCheckedAt && Date.now() - Date.parse(x.dealsCheckedAt) < 3 * 864e5)));
   function tipsBlock(x) {
     const list = savingsOf(x); if (!list.length) return '';
-    return `<details class="more" open><summary>Ways to save${x.dealsCheckedAt ? ` · ${esc(ago(x.dealsCheckedAt))}` : ''}</summary><ul class="tips">${list.slice(0, 8).map(d => `<li><span class="pill accent">${esc(promoLabel(d))}</span> ${d.code ? `<code>${esc(d.code)}</code> ` : ''}${esc(d.text || '')}${d.save ? ` <b>${esc(d.save)}</b>` : ''}${d.ends ? ` <span class="meta">· ends ${esc(endDate(d.ends))}</span>` : ''}${d.verified === false ? ' <span class="meta">(unconfirmed)</span>' : ''}${safeUrl(d.url) ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener">↗</a>` : ''}</li>`).join('')}</ul></details>`;
+    return `<details class="more"><summary>Ways to save${x.dealsCheckedAt ? ` · ${esc(ago(x.dealsCheckedAt))}` : ''}</summary><ul class="tips">${list.slice(0, 8).map(d => `<li><span class="pill accent">${esc(promoLabel(d))}</span> ${d.code ? `<code>${esc(d.code)}</code> ` : ''}${esc(d.text || '')}${d.save ? ` <b>${esc(d.save)}</b>` : ''}${d.ends ? ` <span class="meta">· ends ${esc(endDate(d.ends))}</span>` : ''}${d.verified === false ? ' <span class="meta">(unconfirmed)</span>' : ''}${safeUrl(d.url) ? ` <a href="${esc(d.url)}" target="_blank" rel="noopener">↗</a>` : ''}</li>`).join('')}</ul></details>`;
   }
   // One want can hold a shortlist (e.g. a few phones): each row shows that model's best current price
   function shortlistBlock(w) {
@@ -1707,16 +1901,24 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const cheapest = rows.filter(r => r.b).sort((a, b) => a.b._t - b.b._t)[0];
     return `<ul class="shortlist">${rows.map(r => `<li${r === cheapest ? ' class="win"' : ''}><span class="sl-m"><b>${esc(r.m.model)}</b> <span class="meta">${r.m.condition === 'refurbished' ? 'refurb' : 'new'}</span></span>${r.b ? `<span class="sl-p">${safeUrl(r.b.url) ? `<a href="${esc(r.b.url)}" target="_blank" rel="noopener">` : ''}<b>${fmt(r.b._t)}</b>${r.b.delivery == null ? '+' : ''} <span class="meta">${esc(String(r.b.shop).split(' (')[0])}</span>${safeUrl(r.b.url) ? '</a>' : ''}${r.b.unverified ? ' <span class="meta" title="From search results: check the price in the cart">○</span>' : ' <span class="ok-mark" title="Checked on the shop’s own site">✓</span>'}${r === cheapest ? ' <span class="pill good">Best</span>' : ''}${r.n > 1 ? ` <span class="meta">· ${r.n} shops</span>` : ''}</span>` : '<span class="meta">Not priced yet</span>'}</li>`).join('')}</ul>`;
   }
+  const isCode = (c) => /^[A-Z0-9_-]{4,20}$/.test(String(c || '').trim());
+  const shortMoney = (n) => fmt(n).replace(/\.00$/, '');
+  // The one line a closed row shows: price, the single most useful flag, how much you want it
+  function glimpse(w, p, al) {
+    const top = al.filter(a => a.rank < 4)[0];
+    const price = p.last == null && w.rrp ? `about ${shortMoney(w.rrp)}` : p.last == null ? '<span class="meta">No price yet</span>' : shortMoney(p.last);
+    return `<div class="glimpse"><b>${price}</b>${w.priceRecheck === 'queued' ? '<span class="pill warn">Finding deals…</span>' : top ? `<span class="pill ${top.tone}">${esc(top.label)}</span>` : RESEARCH[w.research] ? researchPill(w) : ''}${starsOf(w) >= 4 ? `<span class="g-stars" title="${STAR_LABEL[starsOf(w)]}">${'★'.repeat(starsOf(w))}</span>` : ''}</div>`;
+  }
   function wantCard(w) {
       const p = priceInfo(w), al = wantAlerts(w);
       const shownCol = (w.colourMode === 'any' || w.colourMode === 'some') && p.best && p.best.colour ? p.best.colour : w.variant;
       const shownVar = (w.variants || []).find(v => v && v.name && shownCol && v.name.toLowerCase() === String(shownCol).toLowerCase());
-      return `<article class="card ${w.status === 'bought' ? 'faded' : ''}">
+      return `<article class="card tap ${w.status === 'bought' ? 'faded' : ''}">
         <div class="card-top">${thumb(shownVar ? { ...w, variant: shownVar.name } : w)}
           <div class="card-title">
             <h3>${esc(shortOf(w))}</h3>
             <span class="meta clamp1">${esc([w.brand, fullOf(w), w.colourMode === 'any' ? 'Any colour' : w.colourMode === 'some' ? (w.colours || []).join(', ') : w.variant, w.conditionOk === 'any' ? 'refurb OK' : ''].filter(Boolean).join(' · '))}</span>
-            ${w.status === 'bought' ? '' : starRow(w)}
+            ${w.status === 'bought' ? '' : glimpse(w, p, al) + starRow(w)}
             <div class="pills">${w.example ? '<span class="pill ex">Example</span>' : ''}${w.status === 'bought' ? '<span class="pill good">Bought</span>' : ''}</div>
           </div>
         </div>
@@ -1727,7 +1929,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
         ${shortlistBlock(w)}
         ${colourStockNote(w)}
         ${p.altModel ? `<p class="alt-model">${p.altModel.prevModel === false ? 'Other version' : 'Older model'}: <b>${esc(p.altModel.model)}</b> · ${fmt(p.altModel._total)}${p.altModel.delivery == null ? '+' : ''} at ${safeUrl(p.altModel.url) ? `<a href="${esc(p.altModel.url)}" target="_blank" rel="noopener">${esc(String(p.altModel.shop).split(' (')[0])}</a>` : esc(p.altModel.shop)}${p.best ? ` <span class="meta">(saves ${fmt(p.best._total - p.altModel._total)})</span>` : ''}${p.altModel.unverified ? ' <span class="meta">· estimate</span>' : ''}${canWrite ? ` <button class="link" data-act="no-older" data-id="${esc(w.id)}">Not interested</button>` : ''}</p>` : ''}
-        ${w.recheckNote && w.priceRecheck !== 'queued' ? `<p class="hl" title="${esc(w.recheckNote)}">${esc(w.recheckNote)}</p>` : ''}
+        ${w.recheckNote && w.priceRecheck !== 'queued' && (!w.dealsCheckedAt || Date.now() - Date.parse(w.dealsCheckedAt) < 14 * 864e5) ? `<p class="hl" title="${esc(w.recheckNote)}">${esc(w.recheckNote)}</p>` : ''}
         ${sizePickHtml(w)}
         ${tipsBlock(w)}
         ${p.otherDeal ? `<p class="notes" style="margin:0"><span class="pill good">Cheaper in ${esc(p.otherDeal.colour)}</span> ${fmt(p.otherDeal._total)}${p.otherDeal.delivery == null ? '+' : ''} delivered from ${esc(p.otherDeal.shop)}${p.otherDeal.note ? ` · ${esc(p.otherDeal.note)}` : ''}</p>` : ''}
@@ -1849,15 +2051,15 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const st = statusOf(x), isSkin = col !== 'beauty';
     const sub = col === 'hair' ? [x.brand, x.freq && x.freq !== 'daily' ? ({ alt: 'Every other wash', few: '2–3× a week', weekly: 'Weekly' })[x.freq] : ''] : isSkin ? [x.brand, WHEN[x.when], x.freq && x.freq !== 'daily' ? FREQ[x.freq] : ''] : [x.brand, x.finish];
     const swatch = !isSkin && /^#[0-9a-f]{6}$/i.test(x.shadeHex || '') ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${x.shadeHex};border:1px solid var(--line);vertical-align:-1px;margin-right:5px"></span>` : '';
-    return `<div class="sitem ${st === 'out' ? 'out' : ''}">
+    return `<div class="sitem tap ${st === 'out' ? 'out' : ''}">
       ${thumb(x, isSkin ? '' : 'round')}
       <div class="body">
         <b>${esc(shortOf(x))}</b>
-        ${fullOf(x) ? `<span class="meta">${esc(fullOf(x))}</span>` : ''}
+        ${fullOf(x) ? `<span class="meta x-open">${esc(fullOf(x))}</span>` : ''}
         <span class="meta">${esc(sub.filter(Boolean).join(' · '))}</span>
         ${!isSkin && x.shade ? `<span>${swatch}${esc(x.shade)}</span>` : ''}
-        ${isSkin && x.actives ? `<span class="meta">Actives: ${esc(x.actives)}</span>` : ''}
-        <div class="pills">${x.example ? '<span class="pill ex">Example</span>' : ''}<span class="pill ${STACK_TONE[st]}">${esc(STACK[st])}</span>${SUPPLY[x.supply] ? `<span class="pill ${SUPPLY[x.supply][0]}">${SUPPLY[x.supply][1]}</span>` : ''}${researchPill(x)}${stars(x.rating)}</div>
+        ${isSkin && x.actives ? `<span class="meta x-open">Actives: ${esc(x.actives)}</span>` : ''}
+        <div class="pills">${x.example ? '<span class="pill ex">Example</span>' : ''}${st === 'current' || st === 'try' ? '' : `<span class="pill ${STACK_TONE[st]}">${esc(STACK[st])}</span>`}${SUPPLY[x.supply] ? `<span class="pill ${SUPPLY[x.supply][0]}">${SUPPLY[x.supply][1]}</span>` : ''}${researchPill(x)}${stars(x.rating)}</div>
         ${safeUrl(x.source) ? `<a class="meta" href="${esc(x.source)}" target="_blank" rel="noopener">Seen on ${esc(sourceName(x.source))} ↗</a>` : ''}
         ${st === 'out' && (x.swapReason || x.swappedFor) ? `<p class="notes">${x.swappedFor ? `Swapped for ${esc(x.swappedFor)}. ` : ''}${esc(x.swapReason || '')}</p>` : ''}
         ${x.feedback ? `<p class="notes">“${esc(x.feedback)}”</p>` : ''}
@@ -1872,15 +2074,17 @@ details.dna[open] > summary { margin-bottom: 10px; }
         ${canWrite && !INACTIVE.includes(st) ? (x.supply === 'out' ? `<button class="btn small" data-act="supply" data-v="ok" data-col="${col}" data-id="${esc(x.id)}">Restocked</button>`
           : x.supply === 'low' ? `<button class="btn small" data-act="supply" data-v="out" data-col="${col}" data-id="${esc(x.id)}">Run out</button><button class="btn small ghost" data-act="supply" data-v="ok" data-col="${col}" data-id="${esc(x.id)}">Restocked</button>`
           : `<button class="btn small ghost" data-act="supply" data-v="low" data-col="${col}" data-id="${esc(x.id)}">Running low</button><button class="btn small ghost" data-act="supply" data-v="out" data-col="${col}" data-id="${esc(x.id)}">Run out</button>`) : ''}
-        ${canResearch() && st !== 'out' && x.altResearch !== 'queued' ? `<button class="btn small ghost" data-act="alts" data-col="${col}" data-id="${esc(x.id)}">Similar or cheaper</button>` : ''}
-        ${canResearch() && x.research && x.research !== 'queued' && x.research !== 'done' ? `<button class="btn small ghost" data-act="research" data-col="${col}" data-id="${esc(x.id)}">Research it</button>` : ''}
-        ${canWrite && !INACTIVE.includes(st) ? `<button class="btn small" data-act="swap" data-col="${col}" data-id="${esc(x.id)}">Swap out</button>` : ''}
+        ${canWrite && !INACTIVE.includes(st) ? `<button class="btn small ghost" data-act="swap" data-col="${col}" data-id="${esc(x.id)}">Swap out</button>` : ''}
         ${canWrite && (st === 'out' || st === 'shelf') ? `<button class="btn small" data-act="restack" data-col="${col}" data-id="${esc(x.id)}">Back in my stack</button>` : ''}
         ${canWrite && st === 'try' ? `<button class="btn small" data-act="restack" data-col="${col}" data-id="${esc(x.id)}">Got it</button><button class="btn small ghost" data-act="try-want" data-col="${col}" data-id="${esc(x.id)}">Add to wants</button>` : ''}
+        <details class="more-menu push"><summary class="btn small ghost" aria-label="More options">⋯</summary><div class="menu">
+        ${canResearch() && st !== 'out' && x.altResearch !== 'queued' ? `<button class="btn small ghost" data-act="alts" data-col="${col}" data-id="${esc(x.id)}">Similar or cheaper</button>` : ''}
+        ${canResearch() && x.research && x.research !== 'queued' && x.research !== 'done' ? `<button class="btn small ghost" data-act="research" data-col="${col}" data-id="${esc(x.id)}">Research it</button>` : ''}
         ${sample && st !== 'out' ? `<button class="btn small ghost" data-act="ai-alt" data-col="${col}" data-id="${esc(x.id)}">${st === 'testing' ? 'Is it worth it?' : 'Alternatives'}</button>` : ''}
         ${canResearch() ? `<button class="btn small ghost" data-act="wrong-product" data-col="${col}" data-id="${esc(x.id)}">Something’s wrong?</button>` : ''}
-        ${canWrite ? `<button class="btn small ghost push" data-act="edit" data-col="${col}" data-id="${esc(x.id)}">Edit</button>` : ''}
+        ${canWrite ? `<button class="btn small ghost" data-act="edit" data-col="${col}" data-id="${esc(x.id)}">Edit</button>` : ''}
         ${delBtn(col, x.id)}
+        </div></details>
       </div>
     </div>`;
   }
@@ -1889,11 +2093,11 @@ details.dna[open] > summary { margin-bottom: 10px; }
     if (!items.length) { el.innerHTML = emptyState(col, col === 'hair' ? 'Add your shampoo, conditioner, masks and oils.' : col === 'routine' ? 'Add the skincare you use. You’ll see it by step and can swap things out as you go.' : 'Add your makeup with shades and how it went. Claude uses your notes to suggest swaps.'); return; }
     const active = items.filter(x => !INACTIVE.includes(statusOf(x)));
     const rank = { grail: 0, current: 1, testing: 2 };
-    let html = `<div class="coll-h"><h2>My collection</h2><span class="meta">${active.length} in use</span></div>`;
+    let html = '';
     for (const [label, members] of groups) {
       const g = active.filter(x => members.includes(groupOf(x))).sort((a, b) => members.indexOf(groupOf(a)) - members.indexOf(groupOf(b)) || (rank[statusOf(a)] ?? 3) - (rank[statusOf(b)] ?? 3));
       if (!g.length) continue;
-      html += `<section class="stack-group"><div class="gh"><h3>${esc(label)}</h3><span class="meta">${g.length}</span></div><div class="stack-list">${g.map(x => stackItem(col, x)).join('')}</div></section>`;
+      html += `<section class="stack-group"><div class="gh"><h3>${esc(label)}</h3>${g.length > 1 ? `<span class="meta">${g.length}</span>` : ''}</div><div class="stack-list">${g.map(x => stackItem(col, x)).join('')}</div></section>`;
     }
     if (!active.length) html += `<div class="empty"><span>Nothing in your stack right now.</span></div>`;
     const maybes = items.filter(x => statusOf(x) === 'try').sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
@@ -1961,8 +2165,8 @@ details.dna[open] > summary { margin-bottom: 10px; }
       <div class="outfit-items">${items.map(pieceTile).join('') || '<span class="meta">These pieces have been removed.</span>'}</div>
       ${o.note ? `<p class="notes">${esc(o.note)}</p>` : ''}
       ${o.missing ? `<p class="notes"><b>Would finish it:</b> ${esc(o.missing)}</p>` : ''}
-      ${fbRow(o.itemIds || [])}
-      <div class="actions">${saved ? `${canWrite ? `<button class="btn small ${o.fav ? '' : 'ghost'}" data-act="look-fav" data-id="${esc(o.id)}" aria-pressed="${!!o.fav}">${o.fav ? '★ Favourite' : '☆ Favourite'}</button>` : ''}<button class="btn small ghost" data-act="look-wear" data-id="${esc(o.id)}">Wear it</button>${delBtn('outfits', o.id, 'Remove')}`
+      ${saved ? '' : fbRow(o.itemIds || [])}
+      <div class="actions">${saved ? `${canWrite ? `<button class="btn small ${o.fav ? '' : 'ghost'}" data-act="look-fav" data-id="${esc(o.id)}" aria-pressed="${!!o.fav}">${o.fav ? '★ Favourite' : '☆ Favourite'}</button>` : ''}<button class="btn small ghost" data-act="look-wear" data-id="${esc(o.id)}">Wear it</button>${delBtn('outfits', o.id, 'Remove')}${canWrite && (o.itemIds || []).length ? `<details class="more fbx" data-k="${esc(o.id)}"${(S.fbx || new Set()).has(o.id) ? ' open' : ''}><summary>Feedback</summary>${fbRow(o.itemIds)}</details>` : ''}`
         : `${canWrite ? `<button class="btn small" data-act="save-outfit" data-i="${i}">Save outfit</button>` : ''}${sample ? `<button class="btn small ghost" data-act="outfit-roll" data-i="${i}"${o.rolling ? ' disabled' : ''}>${o.rolling ? 'Rolling…' : 'Roll again'}</button>` : ''}`}</div>
     </article>`;
   }
@@ -1973,7 +2177,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
         <div class="img">${src ? `<img src="${esc(src)}" alt="" loading="lazy">${zoomBtn(p)}` : `<span>${esc(shortOf(p))}</span>`}</div>
         <div class="cap" title="${esc(fullOf(p) || nameOf(p))}"><b>${esc(shortOf(p))}</b><span class="meta">${esc([p.brand, p.colour, p.size ? `Size ${p.size}` : ''].filter(Boolean).join(' · '))}</span>
         ${p.example || RESEARCH[p.research] || MATCH[p.match] ? `<div class="pills">${p.example ? '<span class="pill ex">Example</span>' : ''}${researchPill(p)}${matchPill(p)}</div>` : ''}</div>
-      </button><div class="occ">${p.category === 'Active' ? '' : Object.entries(OCCASIONS).map(([k, l]) => `<button class="occ-t" data-act="${canWrite ? 'occ' : ''}" data-id="${esc(p.id)}" data-v="${k}" aria-pressed="${occ.includes(k)}">${l}</button>`).join('')}<button class="occ-t fit" data-act="${canWrite ? 'fit' : ''}" data-id="${esc(p.id)}" aria-pressed="${p.fit === 'no'}" title="Left out of outfits while it doesn't fit">Doesn't fit</button></div>${p.fit === 'no' || p.category === 'Swim' ? '' : `<button class="today-add" data-act="today-add" data-id="${esc(p.id)}" aria-pressed="${flipChosen().some(x => x.id === p.id)}">${flipChosen().some(x => x.id === p.id) ? '✓ In today’s look' : '+ Add to today’s look'}</button>`}</div>`;
+      </button>${canWrite ? `<button class="tag-t" data-act="det" aria-expanded="false" aria-label="Tags for ${esc(shortOf(p))}">⋯</button>` : ''}<div class="occ">${p.category === 'Active' ? '' : Object.entries(OCCASIONS).map(([k, l]) => `<button class="occ-t" data-act="${canWrite ? 'occ' : ''}" data-id="${esc(p.id)}" data-v="${k}" aria-pressed="${occ.includes(k)}">${l}</button>`).join('')}<button class="occ-t fit" data-act="${canWrite ? 'fit' : ''}" data-id="${esc(p.id)}" aria-pressed="${p.fit === 'no'}" title="Left out of outfits while it doesn't fit">Doesn't fit</button></div>${p.fit === 'no' || p.category === 'Swim' ? '' : `<button class="today-add" data-act="today-add" data-id="${esc(p.id)}" aria-pressed="${flipChosen().some(x => x.id === p.id)}">${flipChosen().some(x => x.id === p.id) ? '✓ In today’s look' : '+ Today’s look'}</button>`}</div>`;
   }
   function renderHair() {
     const known = new Set(HAIR_STEPS);
@@ -2099,7 +2303,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
       ${(dna.avoid || []).length ? `<p class="meta" style="margin:0"><b>Not you:</b> ${esc(dna.avoid.join(' · '))}</p>` : ''}` : '<p class="meta" style="margin:0">No style DNA yet. Add your Pinterest board below (and a few Inspo pictures) so outfits match your taste.</p>';
     const ig = (S.meta.style || {}).gaps || [];
     $('#igaps-when').textContent = S.igapsBusy ? 'Comparing…' : (S.meta.style || {}).gapsAt ? `Checked ${ago(S.meta.style.gapsAt)}` : '';
-    $('#igaps-list').innerHTML = ig.length ? ig.map((g, i) => `<li><span class="pill ${g.priority === 'high' ? 'accent' : ''}">${g.priority === 'high' ? 'Key gap' : 'Nice to have'}</span><span><b>${esc(g.item)}</b><br><span class="meta">${esc(g.why || '')}${g.pairsWith ? ` · Wear with: ${esc(g.pairsWith)}` : ''}</span></span>${canWrite ? `<span class="tools">${g.briefed ? '<span class="meta">Options coming</span>' : `<button class="btn small" data-act="igap-brief" data-i="${i}">Find options</button>`}${g.wanted ? '<span class="meta">In wants</span>' : `<button class="btn small ghost" data-act="igap-want" data-i="${i}">Add to wants</button>`}</span>` : ''}</li>`).join('')
+    $('#igaps-list').innerHTML = ig.length ? ig.map((g, i) => `<li><span class="pill ${g.priority === 'high' ? 'accent' : ''}">${g.priority === 'high' ? 'Key gap' : 'Nice to have'}</span><span><b>${esc(g.item)}</b><br><span class="meta clamp2" data-act="unclamp" title="Tap to read more">${esc(g.why || '')}${g.pairsWith ? ` · Wear with: ${esc(g.pairsWith)}` : ''}</span></span>${canWrite ? `<span class="tools">${g.briefed ? '<span class="meta">Options coming</span>' : `<button class="btn small" data-act="igap-brief" data-i="${i}">Find options</button>`}${g.wanted ? '<span class="meta">In wants</span>' : `<button class="btn small ghost" data-act="igap-want" data-i="${i}">Add to wants</button>`}</span>` : ''}</li>`).join('')
       : `<li style="display:block"><span class="meta">${(S.meta.style || {}).summary ? 'Tap Find my gaps to compare your wardrobe with your style DNA and Pinterest.' : 'Add your Pinterest board above first, then Claude can compare it with your wardrobe.'}</span></li>`;
     $('#board-occ').innerHTML = Object.entries(BOARD_OCC).map(([k, l]) => `<button class="chip" aria-pressed="${k === S.occasion}" data-act="board-occ" data-v="${k}">${l}</button>`).join('');
     $('#board-weather').innerHTML = Object.entries(WEATHER).map(([k, l]) => `<button class="chip" aria-pressed="${k === S.weather}" data-act="weather" data-v="${k}">${l}</button>`).join('');
@@ -2145,7 +2349,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const wq = (S.wardQ || '').toLowerCase().split(/\s+/).filter(Boolean);
     const list = all.filter(w => !wq.length || wq.every(q => [w.label, w.name, w.brand, w.colour, w.category, w.size && `size ${w.size}`, ...(w.occasions || [])].join(' ').toLowerCase().includes(q))).filter(w => S.wardCat === 'All' || w.category === S.wardCat).filter(w => !occOn || S.wardOcc === 'All' || (S.wardOcc === 'nofit' ? w.fit === 'no' : (w.occasions || []).includes(S.wardOcc) && w.fit !== 'no'))
       .sort((a, b) => (a.fit === 'no') - (b.fit === 'no') || newestFirst(a, b));
-    $('#wardrobe-list').innerHTML = list.length ? list.map(pieceBtn).join('') : emptyState('wardrobe', 'Add what’s in your wardrobe (a photo helps). Then Claude can mix outfits from your own pieces and spot missing basics.');
+    $('#wardrobe-list').innerHTML = list.length ? (S.wardAll ? list : list.slice(0, 30)).map(pieceBtn).join('') + (list.length > 30 ? `<button class="link" style="grid-column:1/-1;justify-self:center" data-act="ward-all">${S.wardAll ? 'Show fewer' : `Show all ${list.length} pieces`}</button>` : '') : emptyState('wardrobe', 'Add what’s in your wardrobe (a photo helps). Then Claude can mix outfits from your own pieces and spot missing basics.');
     if ($('#ward-add')) $('#ward-add').dataset.preset = S.wardCat === 'Active' ? 'Active' : '';
     const activeWants = S.wardCat === 'Active' ? live('wishlist').filter(w => w.category === 'Activewear' && w.status !== 'bought') : [];
     $('#ward-wants-h').hidden = !activeWants.length;
@@ -2174,13 +2378,11 @@ details.dna[open] > summary { margin-bottom: 10px; }
       if (total) { sum += total; known++; }
       const url = (best && safeUrl(best.url)) || safeUrl(x.url);
       return `<li>${thumb(x)}
-        <span class="what"><b>${esc(shortOf(x))}</b><span class="pills"><span class="pill ${SUPPLY[x.supply][0]}">${SUPPLY[x.supply][1]}</span><span class="meta">${esc([x.brand, x.shade, COL_LABEL[x._col]].filter(Boolean).join(' · '))}</span></span>
-        ${total ? `<span class="meta">${fmt(total)}${best ? `${best.delivery == null ? '+' : ''} delivered from ${esc(best.shop)}` : ' (last known price)'}</span>` : '<span class="meta">Price not checked yet</span>'}
-        ${x.priceRecheck === 'queued' ? '<span class="meta">Finding deals…</span>' : (() => { const fp = savingsOf(x).find(d => d.kind !== 'sale' && d.verified !== false); return `${fp ? `<span class="pills"><span class="pill accent">${esc(promoLabel(fp))}</span>${fp.code ? `<code>${esc(fp.code)}</code>` : ''}<span class="meta clamp1">${esc(fp.text || '')}${fp.ends ? ` · ends ${esc(endDate(fp.ends))}` : ''}</span></span>` : ''}${x.recheckNote ? `<span class="meta clamp2" title="${esc(x.recheckNote)}">${esc(x.recheckNote)}</span>` : ''}`; })()}</span>
-        <span class="tools restock-tools">${canResearch() && x.priceRecheck !== 'queued' ? `<button class="btn small ghost" data-act="deal-hunt" data-col="${x._col}" data-id="${esc(x.id)}">Find deals</button>` : ''}${url ? `<a class="btn small ghost" href="${esc(url)}" target="_blank" rel="noopener">Shop ↗</a>` : ''}${canWrite ? `<button class="btn small" data-act="supply" data-v="ok" data-col="${x._col}" data-id="${esc(x.id)}">Bought</button><details class="more-menu"><summary class="btn small ghost" aria-label="More options">⋯</summary><div class="menu"><button class="btn small ghost" data-act="supply" data-v="dismiss" data-col="${x._col}" data-id="${esc(x.id)}" title="Take it off the list">Dismiss for now</button><button class="btn small ghost danger" data-act="no-rebuy" data-col="${x._col}" data-id="${esc(x.id)}" title="Moves it to Swapped out">Won't buy again</button></div></details>` : ''}</span></li>`;
+        <span class="what"><b>${esc(shortOf(x))}</b><span class="line"><span class="pill ${SUPPLY[x.supply][0]}">${SUPPLY[x.supply][1]}</span><span class="meta clamp1">${x.priceRecheck === 'queued' ? 'Finding deals…' : total ? `${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">` : ''}${shortMoney(total)}${best ? ` at ${esc(String(best.shop).split(' (')[0])}` : ''}${url ? ' ↗</a>' : ''}` : esc(x.brand || '')}</span></span>${(() => { const fp = savingsOf(x).find(d => d.code && d.kind !== 'sale' && d.verified !== false); return fp && x.priceRecheck !== 'queued' ? `<span class="line"><code>${esc(fp.code)}</code><span class="meta clamp1">${esc(fp.text || '')}</span></span>` : ''; })()}</span>
+        <span class="tools">${canWrite ? `<button class="btn small ghost" data-act="supply" data-v="ok" data-col="${x._col}" data-id="${esc(x.id)}">Bought</button><details class="more-menu push"><summary class="x" aria-label="More options for ${esc(shortOf(x))}">⋯</summary><div class="menu">${url ? `<a class="btn small ghost" href="${esc(url)}" target="_blank" rel="noopener">Shop ↗</a>` : ''}${canResearch() && x.priceRecheck !== 'queued' ? `<button class="btn small ghost" data-act="deal-hunt" data-col="${x._col}" data-id="${esc(x.id)}">Find deals</button>` : ''}<button class="btn small ghost" data-act="supply" data-v="dismiss" data-col="${x._col}" data-id="${esc(x.id)}">Dismiss for now</button><button class="btn small ghost danger" data-act="no-rebuy" data-col="${x._col}" data-id="${esc(x.id)}" title="Moves it to Swapped out">Won't buy again</button></div></details>` : ''}</span></li>`;
     });
     const amz = live('basket').filter(b => !b.ordered);
-    if (amz.length) rows.push(`<li><div class="thumb">a</div><span class="what"><b>Amazon list</b><span class="meta">${amz.length} ${amz.length === 1 ? 'thing' : 'things'} waiting for the next order</span></span><button class="btn small ghost" data-tab="amazon">Open</button></li>`);
+    if (amz.length) rows.push(`<li><div class="thumb">a</div><span class="what"><b>Amazon list</b><span class="meta">${amz.length} ${amz.length === 1 ? 'thing' : 'things'} for the next order</span></span><span class="tools"><button class="btn small ghost" data-tab="amazon">Open</button></span></li>`);
     $('#shop-list').innerHTML = rows.join('');
     $('#shop-total').textContent = known ? `about ${fmt(sum)} delivered${known < items.length ? ' (some prices unknown)' : ''}` : '';
     $('#restock-btn').hidden = !items.length || !(mcp && S.meta.refresh?.triggerId && canWrite);
@@ -2195,7 +2397,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
     $('#shop-bundles').innerHTML = items.length >= 2 && bundles.length ? `<details class="bundles"${S.bundlesOpen ? ' open' : ''}><summary><span class="eyebrow">One order</span><span class="meta">${best.has.length === ids.size ? 'Everything from' : 'Best split:'} <b style="color:var(--ink)">${esc(best.shop)}</b>${best.total != null ? ` ${fmt(best.total)} delivered` : ''}${best.has.length < ids.size ? ` (${best.has.length} of ${ids.size})` : ''}${bundles.length > 1 ? ` · ${bundles.length - 1} more option${bundles.length > 2 ? 's' : ''}` : ''}</span></summary>
       <ul class="alerts" style="margin-top:8px">${bundles.map(b => `<li style="grid-template-columns:1fr auto">
         <span class="what"><span><b>${esc(b.shop)}</b>${b.total != null ? ` · <b>${fmt(b.total)}</b>` : ''}</span><span class="meta">${b.has.length === ids.size ? 'Has everything' : `Has ${esc(b.has.map(nm).filter(Boolean).join(', '))}`}${b.delivery != null ? ` · ${Number(b.delivery) ? fmt(b.delivery) + ' delivery' : 'free delivery'}` : ''}${payOf(b).length ? ` · ${esc(payOf(b).join(', '))}` : ''}</span>${b.note ? `<span class="meta clamp1" title="${esc(b.note)}">${esc(b.note)}</span>` : ''}</span>
-        ${safeUrl(b.url) ? `<a class="btn small ghost" href="${esc(b.url)}" target="_blank" rel="noopener">Shop ↗</a>` : '<span></span>'}</li>`).join('')}</ul>${checkedLine(rs)}</details>` : items.length >= 2 ? `<p class="meta" style="margin:6px 0 0">One-order options (a shop that has everything on this list) appear after the next price check.</p>` : '';
+        ${safeUrl(b.url) ? `<a class="btn small ghost" href="${esc(b.url)}" target="_blank" rel="noopener">Shop ↗</a>` : '<span></span>'}</li>`).join('')}</ul>${checkedLine(rs)}</details>` : '';
   }
   const checkedLine = (rs) => rs.checked ? `<p class="meta" style="margin:6px 0 0;font-size:0.78rem">Checked ${esc(ago(rs.checked))}</p>` : '';
   // My world: what you own beyond clothes and beauty. Bought wants land here by category.
@@ -2208,7 +2410,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
   const THING_EMPTY = { home: 'Furniture, homewares and office bits you own live here.', tech: 'Your gadgets live here: watches, phones, tablets, headphones.', wellness: 'Wellness things you own live here: rings, massagers, supplements, gym gear.' };
   function thingCard(w) {
     const paid = w.orderedPrice ?? w.price, yr = yearlyOf(w), src = safeUrl(w.url) ? w.url : '';
-    return `<article class="card">
+    return `<article class="card tap">
         <div class="card-top">${thumb(w)}
           <div class="card-title">
             <h3>${esc(shortOf(w))}</h3>
@@ -2255,7 +2457,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
   const firstLine = (t) => { const x = String(t || '').split(/\n/)[0]; const m = x.match(/^(.{20,160}?[.!?])(\s|$)/); return m ? m[1] : x.slice(0, 160); };
   function giftShopRow(w) {
     const busy = w.research === 'queued';
-    return `<li class="gift-shop">${thumb(w)}<span class="what"><b>${esc(shortOf(w))}</b><span class="meta">${esc(sourceName(w.url || w.source || ''))}${busy ? ' · Claude is looking it up…' : ''}</span>${w.notes ? `<span class="meta gift-sum">${esc(firstLine(w.notes))}</span><details class="gift-more"><summary class="link">More</summary><p class="gift-notes-text">${linkify(w.notes)}</p></details>` : ''}</span><span class="tools">${safeUrl(w.url || w.source) ? `<a class="btn small ghost" href="${esc(w.url || w.source)}" target="_blank" rel="noopener">Browse ↗</a>` : ''}${delBtn('wishlist', w.id, 'Remove')}</span></li>`;
+    return `<li class="gift-shop">${thumb(w)}<span class="what"><b>${esc(shortOf(w))}</b><span class="meta">${esc(sourceName(w.url || w.source || ''))}${busy ? ' · Claude is looking it up…' : ''}</span>${w.notes ? `<details class="gift-more"><summary class="link">More</summary><p class="gift-notes-text">${linkify(w.notes)}</p></details>` : ''}</span><span class="tools">${safeUrl(w.url || w.source) ? `<a class="btn small ghost" href="${esc(w.url || w.source)}" target="_blank" rel="noopener">Browse ↗</a>` : ''}${canWrite ? `<button class="x" data-act="del" data-col="wishlist" data-id="${esc(w.id)}" aria-label="Remove ${esc(shortOf(w))}">×</button>` : ''}</span></li>`;
   }
   function renderGifts() {
     const ppl = giftPeople().map(p => ({ ...p, _dates: giftDates(p) })).sort((a, b) => ((a._dates[0] || {}).days ?? 999) - ((b._dates[0] || {}).days ?? 999));
@@ -2280,7 +2482,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
         ${dateForm}
         ${ideas.length ? `<h3 class="gift-sub">Gifts to track <span class="meta">priced daily</span></h3><div class="cards">${ideas.map(wantCard).join('')}</div>` : ''}
         ${shops.length ? `<h3 class="gift-sub">Shops to browse</h3><ul class="alerts gift-shops">${shops.map(giftShopRow).join('')}</ul>` : ''}
-        ${notes.length ? `<h3 class="gift-sub">Notes</h3><ul class="gift-notes">${notes.map(n => `<li><span>${linkify(n.text)}</span><span class="tools">${canResearch() ? `<button class="btn small ghost" data-act="gift-note-research" data-id="${esc(n.id)}" title="Claude finds the best match and tracks its price">Research</button>` : ''}${canWrite ? `<button class="btn small ghost" data-act="gift-note-del" data-id="${esc(n.id)}" aria-label="Delete note">×</button>` : ''}</span></li>`).join('')}</ul>` : ''}
+        ${notes.length ? `<h3 class="gift-sub">Notes</h3><ul class="gift-notes">${((S.allNotes || {})[p.name] ? notes : notes.slice(0, 6)).map(n => `<li><span>${linkify(n.text)}</span><span class="tools">${canResearch() ? `<button class="link" data-act="gift-note-research" data-id="${esc(n.id)}" title="Claude finds the best match and tracks its price">Research</button>` : ''}${canWrite ? `<button class="x" data-act="gift-note-del" data-id="${esc(n.id)}" aria-label="Delete note">×</button>` : ''}</span></li>`).join('')}</ul>${notes.length > 6 ? `<button class="link more-link" data-act="gift-notes-all" data-v="${who}">${(S.allNotes || {})[p.name] ? 'Show fewer' : `Show all ${notes.length} notes`}</button>` : ''}` : ''}
         ${!total ? `<p class="meta" style="margin:6px 0 0">Nothing for ${who} yet. Add a gift to track, a shop to browse, or just a note.</p>` : ''}
         ${bought.length ? `<p class="meta" style="margin:8px 0 0">Bought: ${bought.map(w => esc(shortOf(w))).join(', ')}</p>` : ''}
         ${canWrite ? `<div class="gift-add">
@@ -2324,23 +2526,24 @@ details.dna[open] > summary { margin-bottom: 10px; }
   // Shops to check out later: a preview card each, filled in by a research run
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   function renderShops() {
-    const saleRank = (x) => !x.watch ? 3 : x.sale?.status === 'on' ? 0 : x.sale?.status === 'soon' ? 1 : 2;
+    const saleRank = (x) => !x.watch ? 3 : saleStatusOf(x) === 'on' ? 0 : saleStatusOf(x) === 'soon' ? 1 : 2;
     const all = live('shops').sort((a, b) => (saleRank(a) - saleRank(b)) || (!!a.seen - !!b.seen) || newestFirst(a, b));
-    const watched = all.filter(x => x.watch), onSale = watched.filter(x => x.sale?.status === 'on');
+    const watched = all.filter(x => x.watch), onSale = watched.filter(x => saleStatusOf(x) === 'on');
     const sw = S.meta.salewatch || {};
     $('#sale-bar').hidden = !watched.length;
-    $('#sale-status').textContent = watched.length ? `Watching ${watched.length} ${watched.length === 1 ? 'shop' : 'shops'}${onSale.length ? ` · ${onSale.length} on sale now` : ''}${sw.lastRun ? ` · checked ${ago(sw.lastRun)}` : ' · first check is on its way'}${sw.status === 'queued' ? ' · checking now…' : ''}` : '';
+    $('#sale-status').textContent = watched.length ? `${watched.length} ${watched.length === 1 ? 'shop' : 'shops'} · ${onSale.length || 'none'} on sale${sw.lastRun ? ` · checked ${ago(sw.lastRun)}` : ' · first check is on its way'}${sw.status === 'queued' ? ' · checking now…' : ''}` : '';
     $('#sale-sweep').hidden = !(mcp && sw.triggerId && canWrite) || sw.status === 'queued';
-    const tags = [...new Set(all.flatMap(x => x.tags || []))].slice(0, 12);
+    const tagN = {}; all.forEach(x => (x.tags || []).forEach(t => { tagN[t] = (tagN[t] || 0) + 1; })); const tags = all.length > 8 ? Object.keys(tagN).filter(t => tagN[t] > 1).slice(0, 12) : [];
     if (S.shopTag && !tags.includes(S.shopTag)) S.shopTag = '';
     $('#shops-chips').innerHTML = tags.length ? ['', ...tags].map(t => `<button class="chip" aria-pressed="${t === (S.shopTag || '')}" data-act="shop-tag" data-v="${esc(t)}">${esc(t || 'All')}</button>`).join('') : '';
     const list = all.filter(x => !S.shopTag || (x.tags || []).includes(S.shopTag));
     $('#shops-list').innerHTML = list.length ? list.map(x => {
       const src = photoSrc(x), url = safeUrl(x.url), name = x.name || hostOf(x.url) || 'Shop';
-      return `<article class="shop-card${x.seen ? ' seen' : ''}">
+      return `<article class="shop-card tap${x.seen ? ' seen' : ''}">
         <a class="cover" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ''}>${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : esc(name.slice(0, 1))}</a>
         <div class="body"><h3>${esc(name)}</h3>
-          ${x.about ? `<p class="meta clamp2" style="margin:0">${esc(x.about)}</p>` : x.research === 'queued' ? '<p class="meta" style="margin:0">Getting a preview…</p>' : ''}
+          <div class="glimpse">${x.watch && saleStatusOf(x) !== 'none' ? `<span class="pill ${saleStatusOf(x) === 'on' ? 'good' : 'warn'}">${saleStatusOf(x) === 'on' ? 'Sale' : 'Soon'}</span><span class="meta clamp1">${esc(x.sale.headline || '')}</span>` : `<span class="meta clamp1">${esc(x.about || 'Getting a preview…')}</span>`}</div>
+          ${x.about ? `<p class="meta x-open" style="margin:0">${esc(x.about)}</p>` : x.research === 'queued' ? '<p class="meta" style="margin:0">Getting a preview…</p>' : ''}
           ${x.note ? `<p class="notes clamp2" style="margin:0">${esc(x.note)}</p>` : ''}
           ${(x.tags || []).length ? `<div class="pills">${x.tags.slice(0, 4).map(t => `<span class="pill">${esc(t)}</span>`).join('')}</div>` : ''}
           ${x.watch ? saleBlock(x) : ''}
@@ -2351,6 +2554,9 @@ details.dna[open] > summary { margin-bottom: 10px; }
     }).join('') : `<div class="empty">Save shops and brands you spot in ads or on socials. Each one gets a preview card so you can check them out later.</div>`;
   }
   // Sale items you've dismissed stay gone; a sale you've seen only comes back when something about it changes
+  // What a shop's sale really is today: an end date that has passed, or a headline that says it's over, means no sale
+  const SALE_OVER = /\b(has|have|now) ended\b|\bsale ended\b|\bis over\b|\bover;|\bno (longer|current|new) (on sale|sale)\b/i;
+  const saleStatusOf = (x) => { const sl = x && x.sale; if (!sl || !['on', 'soon'].includes(sl.status)) return 'none'; if (sl.endsAt && String(sl.endsAt).slice(0, 10) < dayKey()) return 'none'; return SALE_OVER.test(sl.headline || '') ? 'none' : sl.status; };
   const pickKey = (pk) => String(pk.url || pk.name || '').toLowerCase();
   const saleSig = (sl) => sl ? [sl.status, sl.headline, sl.discount, sl.endsAt, (sl.codes || []).map(c => c.code || c.what).join(',')].join('|') : '';
   const shownPicks = (x) => ((x.sale || {}).picks || []).filter(pk => !(x.hiddenPicks || []).includes(pickKey(pk)));
@@ -2360,14 +2566,16 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const sl = x.sale;
     if (!sl) return '<div class="sale none"><span class="meta">Sale watch is on. The first check is on its way.</span></div>';
     const date = (d) => d ? new Date(String(d).slice(0, 10) + 'T00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : '';
-    const picks = shownPicks(x).slice(0, 6);
-    return `<div class="sale${sl.status === 'on' || sl.status === 'soon' ? '' : ' none'}">
-      <div class="pills">${sl.status === 'on' ? '<span class="pill good">On sale</span>' : sl.status === 'soon' ? '<span class="pill warn">Sale coming</span>' : '<span class="pill">No sale yet</span>'}${sl.endsAt ? `<span class="meta">ends ${esc(date(sl.endsAt))}</span>` : sl.startsAt ? `<span class="meta">starts ${esc(date(sl.startsAt))}</span>` : ''}</div>
+    const st = saleStatusOf(x), live_ = st !== 'none';
+    if (!live_) return `<p class="meta" style="margin:0">No sale on now${sl.checkedAt ? ` · checked ${esc(ago(sl.checkedAt))}` : ''}</p>`;
+    const picks = shownPicks(x).slice(0, 6), codes = (sl.codes || []).filter(c => c.code || c.what);
+    return `<div class="sale">
+      <div class="pills">${st === 'on' ? '<span class="pill good">On sale</span>' : st === 'soon' ? '<span class="pill warn">Sale coming</span>' : '<span class="pill">No sale yet</span>'}${sl.endsAt ? `<span class="meta">ends ${esc(date(sl.endsAt))}</span>` : sl.startsAt ? `<span class="meta">starts ${esc(date(sl.startsAt))}</span>` : ''}</div>
       ${sl.headline ? `<b>${esc(sl.headline)}</b>` : ''}
-      ${(sl.codes || []).length ? `<div class="codes">${sl.codes.slice(0, 3).map(c => `<code>${esc(c.code)}</code><span class="meta">${esc(c.what || '')}${c.verified === false ? ' (unconfirmed)' : ''}</span>`).join('')}</div>` : ''}
+      ${codes.length ? `<div class="codes">${codes.slice(0, 3).map(c => `${isCode(c.code) ? `<code>${esc(c.code)}</code>` : ''}<span class="meta">${esc(c.what || '')}${c.verified === false ? ' (unconfirmed)' : ''}</span>`).join('')}</div>` : ''}
       ${sl.note ? `<p class="meta clamp2" style="margin:0">${esc(sl.note)}</p>` : ''}
       ${picks.length ? `<p class="eyebrow" style="margin:4px 0 0">Picked for you</p><div class="picks">${picks.map(pk => { const src = photoSrc(pk); return `<span class="pk"><a ${safeUrl(pk.url) ? `href="${esc(pk.url)}" target="_blank" rel="noopener"` : ''} title="${esc(pk.why || pk.name || '')}"><span class="im">${src ? `<img src="${esc(src)}" alt="" loading="lazy"${zoomAttr(pk)}>` : esc((pk.name || '?').slice(0, 1))}</span><span>${esc(pk.name || '')}</span><span><b>${fmt(pk.price)}</b>${pk.wasPrice ? ` <s>${fmt(pk.wasPrice)}</s>` : ''}${pk.size ? ` · ${esc(pk.size)}` : ''}</span></a>${canWrite ? `<button class="pk-x" data-act="pick-hide" data-id="${esc(x.id)}" data-k="${esc(pickKey(pk))}" aria-label="Not for me: ${esc(pk.name || '')}" title="Not for me">✕</button>` : ''}</span>`; }).join('')}</div>` : ''}
-      <div class="sale-acts">${safeUrl(sl.url) ? `<a class="link" href="${esc(sl.url)}" target="_blank" rel="noopener">See the sale ↗</a>` : ''}${canWrite && (sl.status === 'on' || sl.status === 'soon') ? (saleIsNew(x) ? `<button class="btn small ghost" data-act="sale-seen" data-id="${esc(x.id)}">Seen it</button>` : '<span class="meta">Seen · we’ll flag anything new</span>') : ''}</div>
+      <div class="sale-acts">${safeUrl(sl.url) ? `<a class="link" href="${esc(sl.url)}" target="_blank" rel="noopener">See the sale ↗</a>` : ''}${canWrite ? (saleIsNew(x) ? `<button class="btn small ghost" data-act="sale-seen" data-id="${esc(x.id)}">Seen it</button>` : '<span class="meta">Seen · we’ll flag anything new</span>') : ''}</div>
       ${sl.checkedAt ? `<span class="meta" style="font-size:0.75rem">Checked ${esc(ago(sl.checkedAt))}</span>` : ''}
     </div>`;
   }
@@ -2475,30 +2683,17 @@ details.dna[open] > summary { margin-bottom: 10px; }
     const g = [], add = (n, label, tone = '') => { if (n) g.push(`<span class="pill ${tone}">${esc(String(n))} ${esc(label)}</span>`); };
     const tab = S.tab, recent = (iso, days = 2) => iso && Date.now() - Date.parse(iso) < days * 864e5;
     if (tab === 'wants') {
-      const ws = activeWants().filter(w => !w.example);
-      add(ws.filter(w => wantAlerts(w).some(a => a.tone === 'good')).length, 'price drops', 'good');
-      add(ws.filter(w => colourStock(w).eff !== 'out' && (w.offers || []).some(o => o.wasPrice && !o.unverified && o.stock !== 'out')).length, 'on sale', 'good');
-      add(ws.filter(w => recent(w.dealsCheckedAt) && w.recheckNote).length, 'new deal notes', 'accent');
-      add(ws.filter(w => ['low', 'selling', 'out'].includes(w.stock)).length, 'low or out of stock', 'warn');
-      add(ws.filter(w => w.priceRecheck === 'queued').length, 'finding deals');
-      add(live('wishlist').filter(w => w.status === 'ordered').length, 'on the way');
+      const ws = activeWants().filter(w => !w.example && !['ideas', 'gifts'].includes(w.section)), n = (k, one, many) => k ? `${k} ${k === 1 ? one : many}` : '';
+      $('#wants-glance').textContent = [n(ws.length, 'want', 'wants'), n(ws.filter(w => wantAlerts(w).some(a => a.tone === 'good')).length, 'price drop', 'price drops'), n(ws.filter(w => w.priceRecheck === 'queued').length, 'search running', 'searches running')].filter(Boolean).join(' · ');
     } else if (tab === 'finds') {
       add(newFinds().length, 'new ideas', 'accent');
       add(live('briefs').filter(b => b.status === 'done').length, 'searches ready', 'good');
       add(live('briefs').filter(b => b.status === 'queued').length, 'searching');
-    } else if (tab === 'shops') {
-      add(live('shops').filter(x => x.watch && x.sale?.status === 'on').length, 'on sale', 'good');
-      add(live('shops').filter(x => x.watch && x.sale?.status === 'soon').length, 'sales coming', 'warn');
-    } else if (['skin', 'makeup', 'hair'].includes(tab)) {
-      const col = { skin: 'routine', makeup: 'beauty', hair: 'hair' }[tab], xs = live(col).filter(x => !INACTIVE.includes(statusOf(x)));
-      add(xs.filter(x => x.supply === 'out').length, 'run out', 'bad');
-      add(xs.filter(x => x.supply === 'low').length, 'running low', 'warn');
-    } else if (tab === 'amazon') add(live('basket').filter(b => !b.ordered).length, 'to order');
-    else if (tab === 'today' && canResearch()) {
+    } else if (tab === 'today' && canResearch()) {
       const ss = saleSeason();
       if (ss) g.push(`<span class="chip" aria-pressed="true" title="During a big sale, check your wants, restock items and finds for deals every day">${ss ? `${esc(ss.label)} mode on · until ${esc(new Date(ss.until + 'T00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }))}` : 'Black Friday mode'}</span>`);
     }
-    $('#glance-chips').innerHTML = g.length ? g.join('') : (['wants', 'finds', 'shops', 'skin', 'makeup', 'hair'].includes(tab) ? '<span class="meta">Nothing new here</span>' : '');
+    $('#glance-chips').innerHTML = g.length ? g.join('') : '';
     $('#glance').hidden = !$('#glance-chips').innerHTML.trim();
   }
   // Compact view: cards show the essentials; "Details" opens the rest (remembered per card until reload)
@@ -2506,7 +2701,16 @@ details.dna[open] > summary { margin-bottom: 10px; }
   function decorateCards() {
     document.body.classList.toggle('compact', !S.detailsAll);
     S.openCards = S.openCards || new Set();
-    $$('main .card, main .sitem, main .shop-card').forEach(c => {
+    $$('main .tap').forEach(c => {
+      const t = c.querySelector(':scope > .det-row'); if (t) return;
+      const idEl = c.querySelector('[data-id]'), key = idEl ? idEl.dataset.id + ':' : '';
+      if (key && S.openCards.has(key)) c.classList.add('open');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'det-row'; b.dataset.act = 'det'; b.dataset.key = key;
+      b.setAttribute('aria-expanded', String(c.classList.contains('open')));
+      b.setAttribute('aria-label', `Details: ${(c.querySelector('h3, .body > b') || {}).textContent || ''}`);
+      c.prepend(b);
+    });
+    $$('main .card:not(.tap), main .sitem:not(.tap), main .shop-card:not(.tap)').forEach(c => {
       if (S.detailsAll || c.querySelector(':scope > .det-toggle, :scope .body > .det-toggle')) return;
       let hidden = false; try { hidden = !!c.querySelector(HIDDEN_SEL); } catch { hidden = false; }
       if (!hidden) return;
@@ -2979,6 +3183,10 @@ details.dna[open] > summary { margin-bottom: 10px; }
     setQuickFile(fs[0]);
   });
   $('#quick-in').addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find(f => /^image\//.test(f.type)); if (f) { e.preventDefault(); setQuickFile(f); } });
+  const quickOpen = (on) => $('#quick').classList.toggle('on', on);
+  $('#quick').addEventListener('focusin', () => quickOpen(true));
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#quick') && !$('#quick-in').value.trim() && !quickFile) quickOpen(false); });
+  document.addEventListener('toggle', (e) => { if (e.target.matches && e.target.matches('details.fbx')) { S.fbx = S.fbx || new Set(); S.fbx[e.target.open ? 'add' : 'delete'](e.target.dataset.k); } }, true);
   $('#quick').addEventListener('dragover', (e) => e.preventDefault());
   $('#quick').addEventListener('drop', (e) => { e.preventDefault(); setQuickFile(e.dataTransfer.files[0]); });
 
@@ -3308,7 +3516,7 @@ details.dna[open] > summary { margin-bottom: 10px; }
   // Fewer tabs: related pages sit under one tab with a small switch at the top
   // Four places: Home (what changed), Shopping (things to buy), Style me (getting dressed), My world (everything you own and love)
   const TAB_GROUPS = {
-    shop: [['wants', 'Wants'], ['finds', 'Ideas'], ['gifts', 'Gifts'], ['amazon', 'Amazon list'], ['shops', 'Shops']],
+    shop: [['wants', 'Wants'], ['finds', 'Ideas'], ['gifts', 'Gifts'], ['amazon', 'Amazon'], ['shops', 'Shops']],
     style: [['style', 'Get dressed'], ['mystyle', 'My style'], ['inspo', 'Inspo']],
     mine: [['vision', 'Vision board'], ['wardrobe', 'Wardrobe'], ['skin', 'Skin'], ['makeup', 'Makeup'], ['hair', 'Hair'], ['home', 'House'], ['tech', 'Tech'], ['wellness', 'Wellness']],
   };
@@ -3441,9 +3649,12 @@ details.dna[open] > summary { margin-bottom: 10px; }
       case 'sale-seen': {
         const x = find('shops'); if (!x || !x.sale) break;
         const before = x.saleSeen || null;
-        act(async () => { await db.collection('shops').doc(id).update({ saleSeen: { sig: saleSig(x.sale), picks: shownPicks(x).map(pickKey), at: now() } }); toast(`Seen. ${x.name || 'This shop'} comes back if there are new picks, codes or dates.`, () => act(() => db.collection('shops').doc(id).update({ saleSeen: before }))); });
+        act(async () => { await db.collection('shops').doc(id).update({ saleSeen: { sig: saleSig(x.sale), picks: shownPicks(x).map(pickKey), at: now() } }); toast(`Hidden until ${x.name || 'this shop'} has something new.`, () => act(() => db.collection('shops').doc(id).update({ saleSeen: before }))); });
         break;
       }
+      case 'gift-notes-all': S.allNotes = { ...(S.allNotes || {}), [t.dataset.v]: !(S.allNotes || {})[t.dataset.v] }; renderGifts(); decorateCards(); break;
+      case 'ward-all': S.wardAll = !S.wardAll; renderWardrobe(); decorateCards(); break;
+      case 'unclamp': t.classList.toggle('clamp2'); break;
       case 'gift-add': {
         const who = t.dataset.v, inp = $(`[data-gift-in="${CSS.escape(who)}"]`), text = (inp?.value || '').trim();
         if (!text) { inp?.focus(); break; }
@@ -3868,8 +4079,8 @@ details.dna[open] > summary { margin-bottom: 10px; }
         break;
       }
       case 'det': {
-        const c = t.closest('.card, .sitem, .shop-card'); if (!c) break;
-        const open = c.classList.toggle('open'); t.textContent = open ? 'Less' : 'Details';
+        const c = t.closest('.card, .sitem, .shop-card, .piece'); if (!c) break;
+        const open = c.classList.toggle('open'); t.setAttribute('aria-expanded', String(open)); if (t.classList.contains('det-toggle')) t.textContent = open ? 'Less' : 'Details';
         const k = t.dataset.key; if (k) { if (open) S.openCards.add(k); else S.openCards.delete(k); }
         break;
       }
